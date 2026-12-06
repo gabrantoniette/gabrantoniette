@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&weight=500&size=21&pause=1200&color=4A7DBF&center=true&vCenter=true&width=680&height=40&lines=AI+engineer+with+3%2B+years+in+data+engineering;LLM+apps%2C+RAG+and+evaluation%2C+tested+in+public;Postgrad+in+Software+Engineering+with+Applied+AI;Everything+I+learn+gets+shipped+in+public" alt="AI engineer with 3+ years in data engineering. LLM apps, RAG and evaluation, tested in public. Postgrad in Software Engineering with Applied AI. Everything I learn gets shipped in public.">
+  <img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&weight=500&size=21&pause=1200&color=4A7DBF&center=true&vCenter=true&width=680&height=40&lines=AI+engineer+with+3%2B+years+in+data+engineering;LLM+apps%2C+RAG+and+evaluation%2C+tested+in+public;Postgrad+in+Software+Engineering+in+Applied+AI;Everything+I+learn+gets+shipped+in+public" alt="AI engineer with 3+ years in data engineering. LLM apps, RAG and evaluation, tested in public. Postgrad in Software Engineering with Applied AI. Everything I learn gets shipped in public.">
 </p>
 
 <p align="center">
