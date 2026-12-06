@@ -100,6 +100,14 @@ needs the snippet pasted once, and the workflow says so: drawing that bar is
 a change, so the run opens the pull request, and its description lists every
 project whose README lacks the bar, with the snippet ready to paste.
 
+## How many badges each group shows
+
+`per_group` in `content/stack.toml` caps every group at five badges, so the
+section reads at a glance. `[featured]` says which five come first in each
+group. Nothing past the cap is lost: it stays in the catalog, detection still
+finds it, and the pull request still reports it the first time it shows up.
+To put it on the page, name it in `[featured]` in place of another one.
+
 ## When a new technology shows up
 
 Detection reads two things from each eligible repository: the languages

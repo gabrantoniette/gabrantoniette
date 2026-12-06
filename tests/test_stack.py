@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 
 from conftest import make_repo
-from profilegen import stack
+from profilegen import icons, stack
 
 
 def test_language_below_the_threshold_is_not_stack():
@@ -47,6 +47,7 @@ def test_a_new_technology_lands_in_its_placed_group(catalog, resolver, icon_cata
 
 
 def test_a_placed_technology_gets_the_logo_shields_knows(catalog, resolver, icon_catalog):
+    catalog.limit = None   # Vue.js lands past the five shown; the logo is what's under test
     found, _ = stack.detect([make_repo(topics=("vuejs",))], catalog, resolver)
     groups, _ = stack.build(catalog, found, icon_catalog)
     rendered = stack.render(catalog, groups)
@@ -93,6 +94,7 @@ def test_placement_cannot_reach_into_a_frozen_group(catalog, icon_catalog):
 
 def test_detection_never_removes_an_undetectable_entry(catalog, resolver, icon_catalog):
     """Pydantic, SQL and Git appear in no repository and are still true."""
+    catalog.limit = None   # kept is the point here; how many are shown is tested below
     groups, _ = stack.build(catalog, {}, icon_catalog)
     rendered = stack.render(catalog, groups)
 
@@ -124,3 +126,27 @@ def test_alt_text_may_be_longer_than_the_badge(catalog, icon_catalog):
     rendered = stack.render(catalog, groups)
     assert 'badge/Azure-0078D4' in rendered
     assert 'alt="Microsoft Azure"' in rendered
+
+
+def test_each_group_shows_at_most_the_limit(catalog, resolver, icon_catalog):
+    repo = make_repo(topics=("vuejs", "langchain", "openrouter"), languages={"HTML": 2000, "CSS": 2000})
+    found, _ = stack.detect([repo], catalog, resolver)
+    groups, _ = stack.build(catalog, found, icon_catalog)
+    rendered = stack.render(catalog, groups)
+
+    for block in rendered.split("**")[2::2]:
+        assert block.count("<img ") <= catalog.limit
+
+
+def test_featured_technologies_come_first_and_the_rest_stay_known(catalog, icon_catalog):
+    icon_catalog.update({
+        icons.slug(title): icons.Icon(title, hex_color)
+        for title, hex_color in [("LangGraph", "7FC8FF"), ("LangChain", "7FC8FF"), ("OpenRouter", "94A3B8")]
+    })
+    found = {"OpenRouter": "exact", "LangGraph": "exact", "LangChain": "exact"}
+    groups, report = stack.build(catalog, found, icon_catalog)
+    shown = [entry.name for entry in stack.shown(catalog, "AI and Python", groups["AI and Python"])]
+
+    assert shown == ["Python", "LangGraph", "LangChain", "Anthropic API", "MCP"]
+    assert "OpenRouter" in [entry.name for entry in groups["AI and Python"]]
+    assert "OpenRouter" in [name for name, _, _ in report.added]

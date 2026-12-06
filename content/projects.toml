@@ -120,5 +120,7 @@ decisions = [
     "**Zero cost, enforced.** Only free OpenRouter models are allowed, and a non-free one is refused before any request is made.",
     "**The reranker was not promoted.** Its nDCG@6 was 0.483 against 0.574 for the pass-through baseline, so the repository ships the baseline and says so. Adding the graph raised recall@6 from 0.813 to 0.875.",
     "**The domain is data, not code.** Prompts, corpus and evaluation sets live in a domain folder, and a test fails if domain vocabulary leaks into `src/core`.",
+    "**20+ input formats, each one tested.** PDF with OCR, DOCX, CSV, audio and video go through the same pipeline, and 19 of 19 format fixtures retrieve their gold passage.",
+    "**An agent can operate it, and that is measured too.** A read-only Grafana MCP queries logs and dashboards, a Playwright MCP drives the chat page and checks console errors and API calls, and a harness of its own (`mcp:eval`) passed all three scenarios: Grafana, Playwright and security.",
 ]
-chips = ["TypeScript", "Neo4j", "OpenRouter", "TensorFlow.js", "Grafana"]
+chips = ["TypeScript", "Neo4j", "OpenRouter", "TensorFlow.js", "Grafana", "MCP"]

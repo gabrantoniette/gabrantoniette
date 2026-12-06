@@ -1,13 +1,13 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
-    <img src="assets/banner-light.svg" width="100%" alt="Gabriel Antoniette. Python, LLM agents, API">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/motion/hero-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/motion/hero-light.svg">
+    <img src="assets/motion/hero-light.svg" width="100%" alt="Gabriel Antoniette, AI Engineer: LLM apps, RAG and evaluation. I build LLM systems that cite their sources, measure themselves and refuse when the evidence isn't there.">
   </picture>
 </p>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&weight=500&size=21&pause=1200&color=4A7DBF&center=true&vCenter=true&width=620&height=40&lines=Data+engineer+moving+into+AI+engineering;Postgrad+in+Software+Engineering+with+Applied+AI;Everything+I+learn+gets+shipped+in+public" alt="Data engineer moving into AI engineering. Postgrad in Software Engineering with Applied AI. Everything I learn gets shipped in public.">
+  <img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&weight=500&size=21&pause=1200&color=4A7DBF&center=true&vCenter=true&width=680&height=40&lines=AI+engineer+with+3%2B+years+in+data+engineering;LLM+apps%2C+RAG+and+evaluation%2C+tested+in+public;Postgrad+in+Software+Engineering+with+Applied+AI;Everything+I+learn+gets+shipped+in+public" alt="AI engineer with 3+ years in data engineering. LLM apps, RAG and evaluation, tested in public. Postgrad in Software Engineering with Applied AI. Everything I learn gets shipped in public.">
 </p>
 
 <p align="center">
@@ -23,15 +23,35 @@
 
 ---
 
+### What I ship
+
+Writing the code is the easy part now. What I care about is the product at the end: an answer someone can check, a cost someone can predict, an agent someone can follow.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/motion/ship-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/motion/ship-light.svg">
+    <img src="assets/motion/ship-light.svg" width="100%" alt="What I ship. Answers you can trust: a GraphRAG that checks every citation and refuses weak evidence, 19 of 19 formats, recall@6 from 0.81 to 0.88. The right model per request: a gateway that routes by price, latency or throughput with fallback. Agents you can follow: LangGraph state graphs and MCP agents measured by an eval harness, 3 of 3 scenarios.">
+  </picture>
+</p>
+
+---
+
 ### About
 
-Short version: I spent three years making sure data was right before anyone made a decision with it. Now I'm doing the same thing one layer up, for models.
+AI engineer with 3+ years in data engineering and analytics. I spent those years making sure data was right before anyone made a decision with it. Now I do the same one layer up, for models.
 
-My current job is called Data Quality Analyst. What I actually do is find where a model gets things wrong: which field it misreads, which entities it misclassifies, how much of that would reach production if nobody checked. Around 20,000 transaction batches a week.
+By day my title is Data Quality Analyst on a Mastercard project, and the work is model evaluation: I find where a production transaction-classification model gets things wrong (accuracy by category, context errors, whether its stated justification holds, regressions over time) and hand refined datasets back to the ML team.
 
-I don't have professional experience as an AI engineer yet. What I do have is three years of production data work, plus the systems I'm building on my own time to close the gap: RAG, multi-agent orchestration, API development.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/motion/dayjob-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/motion/dayjob-light.svg">
+    <img src="assets/motion/dayjob-light.svg" width="100%" alt="In production on a Mastercard project: 80,000+ records a month standardized and validated, 20,000 transaction batches a week checked before they reach a production classifier, and two Databricks dashboards tracking where the model errs.">
+  </picture>
+</p>
 
-Everything I build ends up here, working.
+On my own time I build the other half in public: a GraphRAG that refuses unsupported answers, a gateway that routes each request to the right model, and agent workflows with LangGraph and MCP. Each one ships with tests and the numbers that came out of them, including the ones that went badly.
 
 ```python
 from dataclasses import dataclass
@@ -39,10 +59,11 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class Gabriel:
-    now: str = "Data Quality Analyst, model evaluation in practice"
-    heading: str = "AI Engineering"
-    stack: tuple[str, ...] = ("Python", "FastAPI", "PostgreSQL", "Docker", "LLM agents")
-    background: tuple[str, ...] = ("3 years as Data Analyst and Engineer", "Data Transformation", "Reports", "BI")
+    role: str = "AI Engineer: LLM apps, RAG and evaluation"
+    day_job: str = "Data Quality Analyst, evaluating a production model (Mastercard project)"
+    ships: tuple[str, ...] = ("GraphRAG with answer checks", "LLM routing gateway", "LangGraph + MCP agents")
+    evaluates_with: tuple[str, ...] = ("golden sets", "recall@k", "nDCG", "eval harnesses")
+    background: tuple[str, ...] = ("3+ years in data engineering and analytics", "Databricks", "Azure", "BI")
     education: tuple[str, ...] = (
         "Technologist Degree (2-year undergraduate): Data Science, FIAP",
         "Postgraduate, in progress: Software Engineering with Applied AI, UNIPDS",
@@ -62,27 +83,19 @@ class Gabriel:
 
 <p>
   <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/Agno-1F3864?style=flat-square&logo=python&logoColor=white" alt="Agno">
-  <img src="https://img.shields.io/badge/Anthropic_API-D97757?style=flat-square&logo=anthropic&logoColor=white" alt="Anthropic API">
-  <img src="https://img.shields.io/badge/TensorFlow-FF6F00?style=flat-square&logo=tensorflow&logoColor=white" alt="TensorFlow">
-  <img src="https://img.shields.io/badge/Pydantic-E92063?style=flat-square&logo=pydantic&logoColor=white" alt="Pydantic">
-  <img src="https://img.shields.io/badge/pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white" alt="pytest">
-  <img src="https://img.shields.io/badge/LangChain-7FC8FF?style=flat-square&logo=langchain&logoColor=black" alt="LangChain">
   <img src="https://img.shields.io/badge/LangGraph-7FC8FF?style=flat-square&logo=langgraph&logoColor=black" alt="LangGraph">
-  <img src="https://img.shields.io/badge/OpenRouter-94A3B8?style=flat-square&logo=openrouter&logoColor=white" alt="OpenRouter">
+  <img src="https://img.shields.io/badge/LangChain-7FC8FF?style=flat-square&logo=langchain&logoColor=black" alt="LangChain">
+  <img src="https://img.shields.io/badge/Anthropic_API-D97757?style=flat-square&logo=anthropic&logoColor=white" alt="Anthropic API">
+  <img src="https://img.shields.io/badge/MCP-000000?style=flat-square&logo=modelcontextprotocol&logoColor=white" alt="Model Context Protocol">
 </p>
 
 **Backend and data**
 
 <p>
   <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI">
-  <img src="https://img.shields.io/badge/Node.js-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js">
-  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL">
-  <img src="https://img.shields.io/badge/SQLModel-7E56C2?style=flat-square&logo=python&logoColor=white" alt="SQLModel">
-  <img src="https://img.shields.io/badge/Alembic-6BA81E?style=flat-square&logo=python&logoColor=white" alt="Alembic">
-  <img src="https://img.shields.io/badge/SQL-4479A1?style=flat-square&logo=postgresql&logoColor=white" alt="SQL">
-  <img src="https://img.shields.io/badge/pandas-150458?style=flat-square&logo=pandas&logoColor=white" alt="pandas">
   <img src="https://img.shields.io/badge/Fastify-000000?style=flat-square&logo=fastify&logoColor=white" alt="Fastify">
+  <img src="https://img.shields.io/badge/SQL-4479A1?style=flat-square&logo=postgresql&logoColor=white" alt="SQL">
+  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL">
   <img src="https://img.shields.io/badge/Neo4j-4581C3?style=flat-square&logo=neo4j&logoColor=white" alt="Neo4j">
 </p>
 
@@ -91,8 +104,8 @@ class Gabriel:
 <p>
   <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker">
   <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white" alt="GitHub Actions">
-  <img src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white" alt="Git">
   <img src="https://img.shields.io/badge/Grafana-F46800?style=flat-square&logo=grafana&logoColor=white" alt="Grafana">
+  <img src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white" alt="Git">
 </p>
 
 **Frontend, when the project needs one**
@@ -100,25 +113,27 @@ class Gabriel:
 <p>
   <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript">
   <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript">
-  <img src="https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js">
   <img src="https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React">
-  <img src="https://img.shields.io/badge/CSS-663399?style=flat-square&logo=css&logoColor=white" alt="CSS">
-  <img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white" alt="HTML5">
+  <img src="https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js">
+  <img src="https://img.shields.io/badge/Vitest-6E9F18?style=flat-square&logo=vitest&logoColor=white" alt="Vitest">
 </p>
 
 **From the data years**
 
 <p>
   <img src="https://img.shields.io/badge/Databricks-FF3621?style=flat-square&logo=databricks&logoColor=white" alt="Databricks">
-  <img src="https://img.shields.io/badge/Azure-0078D4?style=flat-square&logo=microsoftazure&logoColor=white" alt="Microsoft Azure">
   <img src="https://img.shields.io/badge/PySpark-E25A1C?style=flat-square&logo=apachespark&logoColor=white" alt="PySpark">
-  <img src="https://img.shields.io/badge/Power_BI-F2C811?style=flat-square&logo=powerbi&logoColor=black" alt="Power BI">
+  <img src="https://img.shields.io/badge/Azure-0078D4?style=flat-square&logo=microsoftazure&logoColor=white" alt="Microsoft Azure">
+  <img src="https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=&logoColor=white" alt="Amazon Web Services">
+  <img src="https://img.shields.io/badge/Snowflake-29B5E8?style=flat-square&logo=snowflake&logoColor=white" alt="Snowflake">
 </p>
 <!-- stack:end -->
 
 ---
 
-### What I'm building
+### Shipped in public
+
+The three newest public projects, picked and redrawn by this repository's own workflow.
 
 <!-- projects:start -->
 #### [LangChain Implementation](https://github.com/gabrantoniette/lang-chain-implementation): a chat endpoint that routes by intent
@@ -224,11 +239,13 @@ I built it around one question, can I trust this answer? A question the corpus c
 - **Zero cost, enforced.** Only free OpenRouter models are allowed, and a non-free one is refused before any request is made.
 - **The reranker was not promoted.** Its nDCG@6 was 0.483 against 0.574 for the pass-through baseline, so the repository ships the baseline and says so. Adding the graph raised recall@6 from 0.813 to 0.875.
 - **The domain is data, not code.** Prompts, corpus and evaluation sets live in a domain folder, and a test fails if domain vocabulary leaks into `src/core`.
+- **20+ input formats, each one tested.** PDF with OCR, DOCX, CSV, audio and video go through the same pipeline, and 19 of 19 format fixtures retrieve their gold passage.
+- **An agent can operate it, and that is measured too.** A read-only Grafana MCP queries logs and dashboards, a Playwright MCP drives the chat page and checks console errors and API calls, and a harness of its own (`mcp:eval`) passed all three scenarios: Grafana, Playwright and security.
 
 </details>
 
 <p>
-  <code>TypeScript</code> <code>Neo4j</code> <code>OpenRouter</code> <code>TensorFlow.js</code> <code>Grafana</code>
+  <code>TypeScript</code> <code>Neo4j</code> <code>OpenRouter</code> <code>TensorFlow.js</code> <code>Grafana</code> <code>MCP</code>
 </p>
 <!-- projects:end -->
 
@@ -281,6 +298,14 @@ I built it around one question, can I trust this answer? A question the corpus c
 </p>
 
 <p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gabrantoniette/gabrantoniette/output/snake-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/gabrantoniette/gabrantoniette/output/snake-light.svg">
+    <img src="https://raw.githubusercontent.com/gabrantoniette/gabrantoniette/output/snake-light.svg" width="100%" alt="A snake eating my contribution graph, redrawn every day">
+  </picture>
+</p>
+
+<p align="center">
   <sub>Some of my work lives in private repositories, so these charts tell part of the story, not all of it.</sub>
 </p>
 
@@ -288,7 +313,7 @@ I built it around one question, can I trust this answer? A question the corpus c
 
 ### Let's talk
 
-If you hire for applied AI, or you build in this space and want to argue about something on this page, the inbox is open.
+If you hire for applied AI, or you're building an LLM product and want a second pair of eyes on how you evaluate it, the inbox is open.
 
 <p>
   <a href="https://www.linkedin.com/in/gabriel-antoniette/">
@@ -299,4 +324,4 @@ If you hire for applied AI, or you build in this space and want to argue about s
   </a>
 </p>
 
-<sub>The language charts and the project language bars are drawn by this repository from my public repositories. The other stats cards are served by third-party open source projects. To host your own, see <a href="docs/self-host-stats.md">docs/self-host-stats.md</a>.</sub>
+<sub>The animated figures on this page are drawn in code by <a href="scripts/draw-motion.py">scripts/draw-motion.py</a>, and the snake by a daily workflow. The language charts and the project language bars are drawn by this repository from my public repositories. The other stats cards are served by third-party open source projects. To host your own, see <a href="docs/self-host-stats.md">docs/self-host-stats.md</a>.</sub>

@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="260" viewBox="0 0 1000 260" role="img" aria-label="What I ship. Answers you can trust: a GraphRAG that checks every citation and refuses weak evidence. The right model per request: a gateway that routes by price, latency or throughput with fallback. Agents you can follow: LangGraph state graphs and MCP agents measured by an eval harness.">
+<style>
+
+text { font-family: -apple-system, 'Segoe UI', 'SF Pro Display', Helvetica, Arial, sans-serif; }
+.mono { font-family: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace; }
+.flow { stroke-dasharray: 3 6; animation: flow 2.4s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -36; } }
+.cited { animation: cited 6s infinite; }
+.refused { opacity: 0; animation: refused 6s infinite; }
+@keyframes cited { 0%, 45% { opacity: 1; } 50%, 95% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes refused { 0%, 45% { opacity: 0; } 50%, 95% { opacity: 1; } 100% { opacity: 0; } }
+.bar { transform-box: fill-box; transform-origin: bottom; animation: grow 6s ease-out infinite; }
+.b2 { animation-delay: .15s; } .b3 { animation-delay: .3s; } .b4 { animation-delay: .45s; }
+@keyframes grow { 0% { transform: scaleY(.15); } 12%, 100% { transform: scaleY(1); } }
+.low { transform-box: fill-box; transform-origin: bottom; animation: low 6s ease-out infinite; }
+@keyframes low { 0%, 50% { transform: scaleY(1); } 58%, 95% { transform: scaleY(.3); } 100% { transform: scaleY(1); } }
+.req { animation: req 5s ease-in-out infinite; }
+@keyframes req {
+  0% { transform: translate(0, 0); opacity: 1; }
+  25% { transform: translate(92px, 0); }
+  40% { transform: translate(150px, -30px); }
+  48% { transform: translate(150px, -30px); opacity: 0; }
+  50% { transform: translate(92px, 0); opacity: 0; }
+  52% { transform: translate(92px, 0); opacity: 1; }
+  70% { transform: translate(150px, 0); }
+  90%, 100% { transform: translate(246px, 0); opacity: 1; }
+}
+.fail { opacity: 0; animation: fail 5s infinite; }
+@keyframes fail { 0%, 38% { opacity: 0; } 42%, 60% { opacity: 1; } 66%, 100% { opacity: 0; } }
+.won { animation: won 5s infinite; }
+@keyframes won { 0%, 80% { opacity: .25; } 86%, 100% { opacity: 1; } }
+.walk { animation: walk 4.5s ease-in-out infinite; }
+@keyframes walk {
+  0% { transform: translate(0, 0); }
+  30% { transform: translate(85px, -26px); }
+  60% { transform: translate(158px, 0); }
+  100% { transform: translate(158px, 0); }
+}
+.lit { animation: lit 4.5s infinite; }
+.k2 { animation-delay: 1.35s; } .k3 { animation-delay: 2.7s; }
+@keyframes lit { 0%, 25% { fill-opacity: .35; } 5%, 15% { fill-opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+
+<g transform="translate(0 0)">
+  <rect x=".5" y=".5" width="309" height="259" rx="12" fill="#161B22" stroke="#30363D"/>
+  <text class="mono" x="20" y="32" font-size="11.5" fill="#6E7681">01 / trust</text>
+  <text x="20" y="60" font-size="18" font-weight="700" fill="#E6EDF3">Answers you can trust</text>
+  <text x="20" y="84" font-size="12.5" fill="#9BA6B2">Every citation must exist, every sentence</text>
+  <text x="20" y="102" font-size="12.5" fill="#9BA6B2">is checked, and weak evidence is refused.</text>
+  <g transform="translate(20 118)">
+<line x1="0" y1="34" x2="270" y2="34" stroke="#D29922" stroke-width="1" stroke-dasharray="4 4"/>
+<text class="mono" x="198" y="28" font-size="9.5" fill="#D29922">evidence gate</text>
+<rect class="bar" x="4" y="22" width="22" height="58" rx="3" fill="#4A7DBF"/>
+<rect class="bar b2" x="32" y="30" width="22" height="50" rx="3" fill="#4A7DBF" opacity=".8"/>
+<rect class="bar b3 low" x="60" y="40" width="22" height="40" rx="3" fill="#4A7DBF" opacity=".6"/>
+<rect class="bar b4" x="88" y="52" width="22" height="28" rx="3" fill="#4A7DBF" opacity=".45"/>
+<g class="cited"><rect x="126" y="48" width="140" height="26" rx="13" fill="none" stroke="#3FB950"/>
+  <text x="140" y="65" font-size="12" font-weight="600" fill="#3FB950">✓ cited and checked</text></g>
+<g class="refused"><rect x="126" y="48" width="140" height="26" rx="13" fill="none" stroke="#F85149"/>
+  <text x="138" y="65" font-size="12" font-weight="600" fill="#F85149">✕ refused, no LLM call</text></g>
+<text class="mono" x="4" y="96" font-size="10" fill="#6E7681">retrieved passages, scored</text>
+</g>
+  <line x1="20" y1="222" x2="290" y2="222" stroke="#30363D"/>
+  <text class="mono" x="20" y="244" font-size="11.5" fill="#7FB2F0">19/19 formats · recall@6 0.81 → 0.88</text>
+</g>
+<g transform="translate(345 0)">
+  <rect x=".5" y=".5" width="309" height="259" rx="12" fill="#161B22" stroke="#30363D"/>
+  <text class="mono" x="20" y="32" font-size="11.5" fill="#6E7681">02 / cost</text>
+  <text x="20" y="60" font-size="18" font-weight="700" fill="#E6EDF3">The right model, per request</text>
+  <text x="20" y="84" font-size="12.5" fill="#9BA6B2">One endpoint ranks models by price, latency</text>
+  <text x="20" y="102" font-size="12.5" fill="#9BA6B2">or throughput and falls back on failure.</text>
+  <g transform="translate(20 118)">
+<text class="mono" x="0" y="44" font-size="10.5" fill="#6E7681">POST /chat</text>
+<line x1="0" y1="56" x2="92" y2="56" stroke="#30363D" stroke-width="1.5"/>
+<circle cx="98" cy="56" r="8" fill="none" stroke="#4A7DBF" stroke-width="1.5"/>
+<path class="flow" d="M106 56 L150 26 L250 26 M106 56 L250 56 M106 56 L150 86 L250 86" fill="none" stroke="#4A7DBF" stroke-width="1.3"/>
+<text class="mono" x="194" y="20" font-size="10" fill="#9BA6B2">price</text>
+<text class="mono" x="194" y="50" font-size="10" fill="#9BA6B2">latency</text>
+<text class="mono" x="194" y="80" font-size="10" fill="#9BA6B2">throughput</text>
+<g class="fail"><circle cx="150" cy="26" r="9" fill="#161B22" stroke="#F85149"/>
+  <text x="145.5" y="30.5" font-size="12" font-weight="700" fill="#F85149">✕</text></g>
+<g class="won"><rect x="252" y="47" width="18" height="18" rx="4" fill="#3FB950"/>
+  <text x="256" y="60" font-size="12" font-weight="700" fill="#FFFFFF">✓</text></g>
+<circle class="req" cx="6" cy="56" r="5" fill="#7FB2F0"/>
+</g>
+  <line x1="20" y1="222" x2="290" y2="222" stroke="#30363D"/>
+  <text class="mono" x="20" y="244" font-size="11.5" fill="#7FB2F0">OpenRouter · model named in every reply</text>
+</g>
+<g transform="translate(690 0)">
+  <rect x=".5" y=".5" width="309" height="259" rx="12" fill="#161B22" stroke="#30363D"/>
+  <text class="mono" x="20" y="32" font-size="11.5" fill="#6E7681">03 / agents</text>
+  <text x="20" y="60" font-size="18" font-weight="700" fill="#E6EDF3">Agents you can follow</text>
+  <text x="20" y="84" font-size="12.5" fill="#9BA6B2">State graphs with typed state and branches,</text>
+  <text x="20" y="102" font-size="12.5" fill="#9BA6B2">plus MCP agents that are measured too.</text>
+  <g transform="translate(20 118)">
+<path class="flow" d="M23 60 L108 34 L181 60 M23 60 L108 86 L181 60" fill="none" stroke="#4A7DBF" stroke-width="1.3"/>
+<circle class="walk" cx="23" cy="60" r="4.5" fill="#D29922"/>
+<rect class="lit" x="0" y="48" width="46" height="24" rx="6" fill="#4A7DBF"/>
+<rect class="lit k2" x="76" y="22" width="64" height="24" rx="6" fill="#4A7DBF"/>
+<rect x="76" y="74" width="64" height="24" rx="6" fill="#4A7DBF" fill-opacity=".35"/>
+<rect class="lit k3" x="160" y="48" width="42" height="24" rx="6" fill="#4A7DBF"/>
+<text class="mono" x="23" y="64" text-anchor="middle" font-size="9.5" fill="#FFFFFF">intent</text>
+<text class="mono" x="108" y="38" text-anchor="middle" font-size="9.5" fill="#FFFFFF">transform</text>
+<text class="mono" x="108" y="90" text-anchor="middle" font-size="9.5" fill="#FFFFFF">default</text>
+<text class="mono" x="181" y="64" text-anchor="middle" font-size="9.5" fill="#FFFFFF">reply</text>
+<rect x="212" y="22" width="60" height="22" rx="11" fill="none" stroke="#30363D"/>
+<text class="mono" x="242" y="36.5" text-anchor="middle" font-size="9" fill="#9BA6B2">Grafana</text>
+<rect x="212" y="50" width="60" height="22" rx="11" fill="none" stroke="#30363D"/>
+<text class="mono" x="242" y="64.5" text-anchor="middle" font-size="9" fill="#9BA6B2">Playwright</text>
+<rect x="212" y="78" width="60" height="22" rx="11" fill="none" stroke="#3FB950"/>
+<text class="mono" x="242" y="92.5" text-anchor="middle" font-size="9" fill="#3FB950">✓ 3 / 3</text>
+</g>
+  <line x1="20" y1="222" x2="290" y2="222" stroke="#30363D"/>
+  <text class="mono" x="20" y="244" font-size="11.5" fill="#7FB2F0">LangGraph.js · mcp:eval 3/3 scenarios</text>
+</g>
+</svg>

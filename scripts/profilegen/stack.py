@@ -51,6 +51,8 @@ class Catalog:
     language_threshold: float
     suffixes: list[str]
     placement: dict[str, str] = field(default_factory=dict)   # slug -> group
+    limit: int | None = None                                   # badges shown per group
+    featured: dict[str, list[str]] = field(default_factory=dict)  # group -> names shown first
 
     def names(self) -> dict[str, str]:
         return {entry.name: entry.group for entry in self.tech}
@@ -97,6 +99,8 @@ def load_catalog(path: Path) -> Catalog:
             for group, names in data.get("placement", {}).items()
             for name in names
         },
+        limit=settings.get("per_group"),
+        featured={group: list(names) for group, names in data.get("featured", {}).items()},
     )
 
 
@@ -169,13 +173,25 @@ def build(catalog: Catalog, found: dict[str, str], icons: dict[str, Icon]) -> tu
     return groups, Report(added=added, unresolved=[])
 
 
+def shown(catalog: Catalog, group: str, entries: list[Tech]) -> list[Tech]:
+    """The badges a group shows: its featured ones first, then the rest, up to the limit.
+
+    Nothing is dropped from the catalog or from detection. A technology past
+    the limit is still known, and still reported when it is first found; it
+    just doesn't take room on the page.
+    """
+    first = [n for n in catalog.featured.get(group, []) if any(e.name == n for e in entries)]
+    ordered = [e for n in first for e in entries if e.name == n] + [e for e in entries if e.name not in first]
+    return ordered if catalog.limit is None else ordered[: catalog.limit]
+
+
 def render(catalog: Catalog, groups: dict[str, list[Tech]]) -> str:
     """The badge block, in the shape the README already uses."""
     names = catalog.order + [name for name in groups if name not in catalog.order]
     blocks: list[str] = []
 
     for name in names:
-        entries = groups.get(name) or []
+        entries = shown(catalog, name, groups.get(name) or [])
         if not entries:
             continue
         badges = "\n".join(

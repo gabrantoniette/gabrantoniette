@@ -21,6 +21,11 @@ suffixes = ["js", "node", "py", "cli", "api", "sdk"]
 # empty, and so unrendered, as long as [placement] covers what you use.
 new_group = "Recently picked up"
 
+# Badges shown per group. Every entry and every detected technology is still
+# kept and reported; the page just shows the most relevant ones, so the
+# section reads at a glance. Which ones come first is [featured] below.
+per_group = 5
+
 # Group render order. A group with no technologies is not rendered at all.
 order = [
     "AI and Python",
@@ -35,6 +40,15 @@ order = [
 # years" describes professional experience that leaves no trace in any
 # public repository, so no scan could ever confirm it.
 frozen = ["From the data years"]
+
+# Group -> the technologies it shows first, most relevant first. Anything not
+# named here fills the remaining places in catalog order, then detection order.
+[featured]
+"AI and Python" = ["Python", "LangGraph", "LangChain", "Anthropic API", "MCP"]
+"Backend and data" = ["FastAPI", "Fastify", "SQL", "PostgreSQL", "Neo4j"]
+"Infrastructure" = ["Docker", "GitHub Actions", "Grafana", "Git"]
+"Frontend, when the project needs one" = ["TypeScript", "JavaScript", "React", "Next.js", "Vitest"]
+"From the data years" = ["Databricks", "PySpark", "Azure", "AWS", "Snowflake"]
 
 # Raw term -> catalog entry name. Checked before simple-icons, so a topic
 # that would otherwise resolve to its own badge folds into one you already
@@ -124,6 +138,25 @@ name = "pytest"
 group = "AI and Python"
 color = "0A9EDC"
 logo = "pytest"
+
+[[tech]]
+name = "Google Gemini"
+group = "AI and Python"
+color = "8E75B2"
+logo = "googlegemini"
+
+[[tech]]
+name = "LangSmith"
+group = "AI and Python"
+color = "1C3C3C"
+logo = "langchain"       # no brand icon of its own
+
+[[tech]]
+name = "MCP"
+group = "AI and Python"
+color = "000000"
+logo = "modelcontextprotocol"
+alt = "Model Context Protocol"
 
 
 # --- Backend and data --------------------------------------------------
@@ -220,6 +253,12 @@ color = "61DAFB"
 logo = "react"
 logo_color = "black"
 
+[[tech]]
+name = "Vitest"
+group = "Frontend, when the project needs one"
+color = "6E9F18"
+logo = "vitest"
+
 
 # --- From the data years (frozen) --------------------------------------
 
@@ -248,3 +287,23 @@ group = "From the data years"
 color = "F2C811"
 logo = "powerbi"
 logo_color = "black"
+
+[[tech]]
+name = "Snowflake"
+group = "From the data years"
+color = "29B5E8"
+logo = "snowflake"
+
+[[tech]]
+name = "BigQuery"
+group = "From the data years"
+color = "669DF6"
+logo = "googlebigquery"
+alt = "Google BigQuery"
+
+[[tech]]
+name = "AWS"
+group = "From the data years"
+color = "232F3E"
+logo = ""                # simple-icons no longer ships the AWS logo
+alt = "Amazon Web Services"
