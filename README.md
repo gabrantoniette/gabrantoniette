@@ -299,9 +299,9 @@ I built it around one question, can I trust this answer? A question the corpus c
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gabrantoniette/gabrantoniette/output/snake-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/gabrantoniette/gabrantoniette/output/snake-light.svg">
-    <img src="https://raw.githubusercontent.com/gabrantoniette/gabrantoniette/output/snake-light.svg" width="100%" alt="A snake eating my contribution graph, redrawn every day">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gabrantoniette/gabrantoniette/output/pacman-contribution-graph-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/gabrantoniette/gabrantoniette/output/pacman-contribution-graph.svg">
+    <img src="https://raw.githubusercontent.com/gabrantoniette/gabrantoniette/output/pacman-contribution-graph.svg" width="100%" alt="Pac-Man eating my contribution graph, redrawn every day">
   </picture>
 </p>
 
@@ -324,4 +324,4 @@ If you hire for applied AI, or you're building an LLM product and want a second 
   </a>
 </p>
 
-<sub>The animated figures on this page are drawn in code by <a href="scripts/draw-motion.py">scripts/draw-motion.py</a>, and the snake by a daily workflow. The language charts and the project language bars are drawn by this repository from my public repositories. The other stats cards are served by third-party open source projects. To host your own, see <a href="docs/self-host-stats.md">docs/self-host-stats.md</a>.</sub>
+<sub>The animated figures on this page are drawn in code by <a href="scripts/draw-motion.py">scripts/draw-motion.py</a>, and the Pac-Man game by a daily workflow. The language charts and the project language bars are drawn by this repository from my public repositories. The other stats cards are served by third-party open source projects. To host your own, see <a href="docs/self-host-stats.md">docs/self-host-stats.md</a>.</sub>

@@ -1,0 +1,40 @@
+name: Draw the contribution Pac-Man
+
+# Redraws the Pac-Man game that eats the contribution graph on the profile
+# page, in light and dark, in the game's own colors, and publishes both to the
+# `output` branch, where the README reads them. Nothing on `main` changes, so
+# this never opens a pull request.
+
+on:
+  schedule:
+    - cron: "0 6 * * *"   # once a day
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/pacman.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pacman
+  cancel-in-progress: true
+
+jobs:
+  pacman:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: abozanona/pacman-contribution-graph@main
+        with:
+          github_user_name: ${{ github.repository_owner }}
+
+      - uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: dist
+          keep_history: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
