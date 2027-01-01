@@ -45,17 +45,15 @@ def test_a_long_legend_wraps_onto_a_new_row():
 
 
 def test_a_projects_readme_points_at_the_raw_file_here():
-    html = embeds.language_bar("students-categorization", "gabrantoniette", absolute=True)
+    html = embeds.language_bar("students-categorization", "gabrantoniette")
     raw = "https://raw.githubusercontent.com/gabrantoniette/gabrantoniette/main/assets/generated/languages"
     assert f'srcset="{raw}/students-categorization-dark.svg"' in html
     assert f'src="{raw}/students-categorization-light.svg"' in html
 
 
-def test_a_readme_with_the_bar_is_recognised_in_either_form():
-    absolute = embeds.language_bar("demo", "gabrantoniette", absolute=True)
-    relative = embeds.language_bar("demo", "gabrantoniette", absolute=False)
-    assert embeds.has_language_bar(f"# Demo\n\n{absolute}\n", "demo")
-    assert embeds.has_language_bar(relative, "demo")
+def test_a_readme_with_the_bar_is_recognised():
+    bar = embeds.language_bar("demo", "gabrantoniette")
+    assert embeds.has_language_bar(f"# Demo\n\n{bar}\n", "demo")
     assert not embeds.has_language_bar("# Demo\n\nNo bar here.\n", "demo")
-    assert not embeds.has_language_bar(absolute, "demo-two")
-    assert not embeds.has_language_bar(embeds.language_bar("demo-two", "gabrantoniette", True), "demo")
+    assert not embeds.has_language_bar(bar, "demo-two")
+    assert not embeds.has_language_bar(embeds.language_bar("demo-two", "gabrantoniette"), "demo")

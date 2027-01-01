@@ -1,9 +1,4 @@
-"""Every language in the public repositories, not just the main one.
-
-The third-party cards this replaces counted one language per repository, the
-primary one, so a project that is 20% JavaScript added nothing to
-JavaScript. Here every language GitHub detects counts by its share of the
-repository's bytes, which is what the repository's own Languages tab shows.
+"""Each language's share of a repository, in GitHub's own colours.
 
 Colours come from GitHub's linguist, so Python is the same blue here as it
 is on every repository page.

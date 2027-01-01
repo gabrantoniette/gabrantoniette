@@ -86,7 +86,7 @@ def missing_report(names: list[str]) -> str:
             f'<summary><a href="https://github.com/{USER}/{name}">{name}</a></summary>',
             "",
             "```html",
-            embeds.language_bar(name, USER, absolute=True),
+            embeds.language_bar(name, USER),
             "```",
             "",
             "</details>",

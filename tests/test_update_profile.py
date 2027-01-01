@@ -27,16 +27,12 @@ def run(monkeypatch, tmp_path):
 
     def fake_get(path, token):
         if path.startswith("/users/"):
-            return [{"name": "code", "html_url": ""}, {"name": "docs-only", "html_url": ""}]
+            return [{"name": "code"}, {"name": "docs-only"}]
         if path.endswith("/languages"):
             return {"Python": 10} if "/code/" in path else {}
-        if path.endswith("/readme"):
-            return {"content": base64.b64encode(b"# No bar here").decode()}
-        return {"commit": {"committer": {"date": ""}}}
+        return {"content": base64.b64encode(b"# No bar here").decode()}
 
     monkeypatch.setattr(github, "_get", fake_get)
-    if hasattr(github, "_commits_by"):
-        monkeypatch.setattr(github, "_commits_by", lambda *args: 0)
     monkeypatch.setattr(languages, "fetch_colors", lambda: {"Python": "#3572A5"})
 
     def call() -> str:

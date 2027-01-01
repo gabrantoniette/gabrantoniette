@@ -16,30 +16,22 @@ def bar_path(name: str, theme: str) -> str:
     return f"{GENERATED}/languages/{name}-{theme}.svg"
 
 
-def picture(light: str, dark: str, alt: str, indent: str = "") -> str:
+def language_bar(name: str, user: str) -> str:
+    """What a project's README pastes to show its bar.
+
+    That README lives in another repository, so it needs the full raw URL.
+    """
+    light, dark = (RAW.format(user=user, path=bar_path(name, theme)) for theme in ("light", "dark"))
     return (
-        f"{indent}<picture>\n"
-        f'{indent}  <source media="(prefers-color-scheme: dark)" srcset="{dark}">\n'
-        f'{indent}  <img src="{light}" alt="{alt}">\n'
-        f"{indent}</picture>"
+        "<picture>\n"
+        f'  <source media="(prefers-color-scheme: dark)" srcset="{dark}">\n'
+        f'  <img src="{light}" alt="Languages in {name}, by share of code">\n'
+        "</picture>"
     )
 
 
-def language_bar(name: str, user: str, absolute: bool, indent: str = "") -> str:
-    """The language bar for one repository.
-
-    `absolute` is for the project's own README, which lives in another
-    repository and needs the full raw URL.
-    """
-    def where(theme: str) -> str:
-        path = bar_path(name, theme)
-        return RAW.format(user=user, path=path) if absolute else path
-
-    return picture(where("light"), where("dark"), f"Languages in {name}, by share of code", indent)
-
-
 def has_language_bar(readme: str, name: str) -> bool:
-    """Whether a project's README already embeds its own bar, in either form.
+    """Whether a project's README already embeds its own bar.
 
     The whole file name is matched, so `demo-two`'s bar does not count as
     `demo`'s.

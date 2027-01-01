@@ -1,1 +1,1 @@
-"""Generate the automated sections of the profile README."""
+"""Draw the language bar that each project's README embeds."""

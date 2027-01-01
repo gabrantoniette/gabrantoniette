@@ -1,17 +1,45 @@
+"""Which repositories get a bar. The GitHub API is faked."""
+
+from __future__ import annotations
+
+import urllib.error
+
+import pytest
+
 from profilegen import github
 
-from conftest import make_repo
+
+def serve(monkeypatch, listing, languages):
+    def fake_get(path, token):
+        if path.startswith("/users/"):
+            return listing
+        answer = languages[path.split("/")[3]]
+        if isinstance(answer, int):
+            raise urllib.error.HTTPError(path, answer, "", {}, None)
+        return answer
+
+    monkeypatch.setattr(github, "_get", fake_get)
 
 
-def test_newest_repository_comes_first_whatever_its_last_commit():
-    old_but_busy = make_repo("old", created_at="2026-01-01T00:00:00Z", last_commit="2026-11-06T00:00:00Z")
-    new_but_quiet = make_repo("new", created_at="2026-10-29T00:00:00Z", last_commit="2026-10-29T00:00:00Z")
+def test_only_public_work_of_the_owner_counts(monkeypatch):
+    listing = [
+        {"name": "work"},
+        {"name": "secret", "private": True},
+        {"name": "borrowed", "fork": True},
+        {"name": "retired", "archived": True},
+        {"name": "Me"},
+    ]
+    serve(monkeypatch, listing, {"work": {"Python": 100}})
+    assert github.fetch_repos("me") == [github.Repo("work", {"Python": 100})]
 
-    assert [r.name for r in github.rank([old_but_busy, new_but_quiet])] == ["new", "old"]
+
+def test_an_empty_repository_is_skipped_instead_of_failing_the_run(monkeypatch):
+    serve(monkeypatch, [{"name": "empty"}, {"name": "full"}], {"empty": 409, "full": {"Python": 100}})
+    assert [repo.name for repo in github.fetch_repos("me")] == ["full"]
 
 
-def test_same_creation_date_falls_back_to_the_name():
-    a = make_repo("a", created_at="2026-10-29T00:00:00Z")
-    b = make_repo("b", created_at="2026-10-29T00:00:00Z")
-
-    assert [r.name for r in github.rank([a, b])] == ["b", "a"]
+def test_any_other_error_stops_the_run(monkeypatch):
+    """Going on would delete the bar of a repository that only failed to answer."""
+    serve(monkeypatch, [{"name": "down"}], {"down": 502})
+    with pytest.raises(urllib.error.HTTPError):
+        github.fetch_repos("me")
