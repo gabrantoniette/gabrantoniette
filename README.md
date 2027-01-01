@@ -1,11 +1,15 @@
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/headings/header-dark.svg"><img src="assets/headings/header-light.svg" alt="From Brazil. Gabriel Antoniette, Data &amp; AI Engineer" width="100%"></picture></p>
-
 <p align="center">
-  🟢 Open to <b>Data Engineering</b> and <b>AI Engineering</b> roles<br>
-  <a href="https://www.linkedin.com/in/gabriel-antoniette/">LinkedIn</a> · <a href="mailto:gabrantoniette@gmail.com">Email</a>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/headings/kicker-dark.svg"><img src="assets/headings/kicker-light.svg" alt="From Brazil"></picture><br>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/headings/name-dark.svg"><img src="assets/headings/name-light.svg" alt="Gabriel Antoniette"></picture><br>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/headings/role-dark.svg"><img src="assets/headings/role-light.svg" alt="Data &amp; AI Engineer"></picture>
 </p>
 
-<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/headings/about-dark.svg"><img src="assets/headings/about-light.svg" alt="About"></picture></h2>
+<p align="center">
+  <picture><img src="assets/headings/dot.svg" alt=""></picture>&nbsp; Open to <b>Data Engineering</b> and <b>AI&nbsp;Engineering</b> roles<br>
+  <a href="https://www.linkedin.com/in/gabriel-antoniette/">LinkedIn</a> &nbsp;·&nbsp; <a href="mailto:gabrantoniette@gmail.com">Email</a>
+</p>
+
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/headings/about-dark.svg"><img src="assets/headings/about-light.svg" alt="About"></picture><rp>About</rp></h2>
 
 I'm a data engineer with 4+ years of experience in cloud pipelines, data transformation and data quality. My most relevant chapter was an Intel project for Demand Planning and Supply Chain, where I supported more than 50 Azure Data Factory pipelines, built SQL and PySpark metrics on a Databricks medallion architecture and helped validate the migration from SAP HANA to Azure. Today I'm specializing in AI engineering, and the project that best shows it is ExpenseBot, a chat bot where the model understands what I write and the code decides what gets written to my spreadsheets.
 
@@ -26,14 +30,12 @@ class Gabriel:
     based_in: str = "Brazil"
 ```
 
-<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/headings/selected-work-dark.svg"><img src="assets/headings/selected-work-light.svg" alt="Selected work"></picture></h2>
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/headings/selected-work-dark.svg"><img src="assets/headings/selected-work-light.svg" alt="Selected work"></picture><rp>Selected work</rp></h2>
 
-### ExpenseBot `private`
+### ExpenseBot <kbd>private</kbd>
 
-*the LLM understands, code decides and writes*
-
-A chat bot that records, queries and undoes expenses in my Excel spreadsheets. The model only turns the sentence into structured data; the code is what writes to the spreadsheet and calculates the numbers.
-
+*the LLM understands, code decides and writes*<br>
+A chat bot that records, queries and undoes expenses in my Excel spreadsheets. The model only turns the sentence into structured data; the code is what writes to the spreadsheet and calculates the numbers.<br>
 <sub>TypeScript · LangGraph · OpenRouter · PostgreSQL · zod</sub>
 
 <details>
@@ -52,10 +54,8 @@ A chat bot that records, queries and undoes expenses in my Excel spreadsheets. T
 
 ### [LLMs APIs Integrations](https://github.com/gabrantoniette/LLMs-APIs-integrations)
 
-*a gateway that picks the model*
-
-Ranks models by price, latency or throughput and falls back on failure.
-
+*a gateway that picks the model*<br>
+Ranks models by price, latency or throughput and falls back on failure.<br>
 <sub>TypeScript · Fastify · OpenRouter</sub>
 
 <details>
@@ -75,10 +75,8 @@ The routing policy lives in one config file, so changing the fallback order or t
 
 ### [Students Categorization](https://github.com/gabrantoniette/students-categorization)
 
-*from a dirty CSV to a neural network*
-
-A medallion pipeline in Python validates 10,000 messy rows against a data contract and feeds the valid ones to a TensorFlow.js network in Node.
-
+*from a dirty CSV to a neural network*<br>
+A medallion pipeline in Python validates 10,000 messy rows against a data contract and feeds the valid ones to a TensorFlow.js network in Node.<br>
 <sub>Python · pandas · JavaScript · TensorFlow.js · Node.js</sub>
 
 <details>
@@ -98,16 +96,24 @@ The whole path is done: bronze keeps the CSV as it arrived, silver applies the c
 
 </details>
 
-<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/headings/toolbox-dark.svg"><img src="assets/headings/toolbox-light.svg" alt="Toolbox"></picture></h2>
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/headings/toolbox-dark.svg"><img src="assets/headings/toolbox-light.svg" alt="Toolbox"></picture><rp>Toolbox</rp></h2>
 
-<table>
-  <tr><td><b>Languages</b></td><td>Python · SQL · TypeScript · JavaScript</td></tr>
-  <tr><td><b>Data engineering</b></td><td>Azure Data Factory · Databricks · PySpark · SAP HANA · Snowflake · Denodo · AutoSys</td></tr>
-  <tr><td><b>AI engineering</b></td><td>RAG · GraphRAG · Agents · LangGraph · LangChain · MCP · Prompt engineering · LLM evaluation · Anthropic API · Gemini API · OpenRouter</td></tr>
-  <tr><td><b>Backend</b></td><td>FastAPI · Fastify · PostgreSQL · Neo4j</td></tr>
-  <tr><td><b>Infra and BI</b></td><td>Docker · GitHub Actions · Azure DevOps · Power BI</td></tr>
-</table>
+**Languages**<br>
+Python · SQL · TypeScript · JavaScript
 
-<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/headings/contributions-dark.svg"><img src="assets/headings/contributions-light.svg" alt="Contributions"></picture></h2>
+**Data engineering**<br>
+Azure Data Factory · Databricks · PySpark · SAP HANA · Snowflake · Denodo · AutoSys
+
+**AI engineering**<br>
+RAG · GraphRAG · Agents · Prompt engineering · LLM evaluation<br>
+LangGraph · LangChain · MCP · Anthropic API · Gemini API · OpenRouter
+
+**Backend**<br>
+FastAPI · Fastify · PostgreSQL · Neo4j
+
+**Infra and BI**<br>
+Docker · GitHub Actions · Azure DevOps · Power BI
+
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/headings/contributions-dark.svg"><img src="assets/headings/contributions-light.svg" alt="Contributions"></picture><rp>Contributions</rp></h2>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gabrantoniette/gabrantoniette/output/snake-dark.svg"><img src="https://raw.githubusercontent.com/gabrantoniette/gabrantoniette/output/snake-light.svg" alt="A snake eating my contribution graph, redrawn every day" width="100%"></picture>

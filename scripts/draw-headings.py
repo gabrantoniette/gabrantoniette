@@ -9,6 +9,11 @@ GitHub will not load a web font, so every letter is converted to a path. The
 images then look the same on every machine. The fonts in assets/fonts are
 under the SIL Open Font License. Run this by hand after changing a title; no
 workflow needs it.
+
+Every image is cut to the width of its text, and each line of the header is
+an image of its own. GitHub shrinks an image that is wider than the screen:
+when the header was a single wide one, a phone showed the name smaller than
+the section titles and the other lines too small to read.
 """
 
 from __future__ import annotations
@@ -16,7 +21,9 @@ from __future__ import annotations
 import io
 from functools import cache
 from html import escape
+from math import ceil
 from pathlib import Path
+from typing import NamedTuple
 
 import uharfbuzz as hb
 from fontTools.pens.svgPathPen import SVGPathPen
@@ -35,7 +42,35 @@ THEMES = {
     "dark": {"ink": "#f3eee6", "muted": "#9198a1", "accent": "#e8935f"},
 }
 
+
+
+class Line(NamedTuple):
+    text: str
+    font: str
+    size: float
+    color: str
+    above: int   # pixels from the top of the image to the baseline
+    below: int   # and from the baseline to the bottom
+    tracking: float = 0
+
+
+HEADER = {
+    "kicker": Line("FROM BRAZIL", MONO, 12, "accent", 14, 4, tracking=3.4),
+    "name": Line("Gabriel Antoniette", TITLE, 58, "ink", 55, 13, tracking=-0.6),
+    "role": Line("Data & AI Engineer", ITALIC, 24, "muted", 20, 8),
+}
+
 SECTIONS = ("About", "Selected work", "Toolbox", "Contributions")
+
+# GitHub leaves the same space above a section as above a project inside it.
+# This much extra, drawn into the title, sets the sections apart.
+SECTION_AIR = 20
+
+# The mark beside "Open to". Green on both themes, so one file is enough.
+DOT = (
+    '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10">'
+    '<circle cx="5" cy="5" r="4" fill="#2da44e"/></svg>\n'
+)
 
 
 @cache
@@ -73,45 +108,39 @@ def run(text: str, name: str, size: float, color: str, tracking: float = 0) -> t
 
 
 def svg(width: float, height: int, label: str, body: str) -> str:
-    label = escape(label)
+    """The drawing with a pixel of margin on each side, as some letters lean out."""
+    label, width = escape(label), ceil(width) + 2
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width:.0f}" height="{height}" '
-        f'viewBox="0 0 {width:.0f} {height}" role="img" aria-label="{label}">\n'
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
+        f'viewBox="-1 0 {width} {height}" role="img" aria-label="{label}">\n'
         f"<title>{label}</title>\n{body}\n</svg>\n"
     )
 
 
-def header(theme: dict) -> str:
-    width = 830
-    lines = (
-        ("FROM BRAZIL", MONO, 12, theme["accent"], 3.4, 26),
-        ("Gabriel Antoniette", TITLE, 58, theme["ink"], -0.6, 92),
-        ("Data & AI Engineer", ITALIC, 24, theme["muted"], 0, 132),
-    )
-    body = []
-    for text, font, size, color, tracking, baseline in lines:
-        paths, length = run(text, font, size, color, tracking)
-        body.append(f'<g transform="translate({(width - length) / 2:.2f} {baseline})">{paths}</g>')
-    return svg(width, 150, "From Brazil. Gabriel Antoniette, Data & AI Engineer", "\n".join(body))
+def header_line(line: Line, theme: dict) -> str:
+    paths, width = run(line.text, line.font, line.size, theme[line.color], line.tracking)
+    return svg(width, line.above + line.below, line.text, f'<g transform="translate(0 {line.above})">{paths}</g>')
 
 
 def section(number: int, title: str, theme: dict) -> str:
     index, index_width = run(f"{number:02d}", MONO, 12, theme["accent"])
     name, name_width = run(title, TITLE, 28, theme["ink"])
-    gap = 14
-    body = f'<g transform="translate(0 28)">{index}</g>\n<g transform="translate({index_width + gap:.2f} 28)">{name}</g>'
-    return svg(index_width + gap + name_width + 2, 38, title, body)
+    left, baseline = index_width + 14, SECTION_AIR + 26
+    body = f'<g transform="translate(0 {baseline})">{index}</g>\n<g transform="translate({left:.2f} {baseline})">{name}</g>'
+    return svg(left + name_width, baseline + 8, title, body)
 
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
+    files = {"dot": DOT}
     for theme, colors in THEMES.items():
-        files = {"header": header(colors)}
+        for name, line in HEADER.items():
+            files[f"{name}-{theme}"] = header_line(line, colors)
         for number, title in enumerate(SECTIONS, 1):
-            files[title.lower().replace(" ", "-")] = section(number, title, colors)
-        for name, text in files.items():
-            (OUT / f"{name}-{theme}.svg").write_text(text, encoding="utf-8", newline="\n")
-    print(f"wrote {len(THEMES) * (len(SECTIONS) + 1)} files to {OUT.relative_to(ROOT)}")
+            files[f"{title.lower().replace(' ', '-')}-{theme}"] = section(number, title, colors)
+    for name, text in files.items():
+        (OUT / f"{name}.svg").write_text(text, encoding="utf-8", newline="\n")
+    print(f"wrote {len(files)} files to {OUT.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

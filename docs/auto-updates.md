@@ -21,6 +21,16 @@ python scripts/draw-headings.py
 The fonts are Fraunces and JetBrains Mono, under the SIL Open Font License
 (see `assets/fonts/`).
 
+In the README, a section title carries its text twice:
+
+```html
+<h2><picture>…<img src="assets/headings/about-light.svg" alt="About"></picture><rp>About</rp></h2>
+```
+
+`alt` is what a screen reader says. `<rp>` is what GitHub builds the section's
+link from, such as `github.com/gabrantoniette#about`; browsers never show it.
+Without it the link is empty, because GitHub ignores the text of an image.
+
 ## The language bar in each project's README
 
 Each public repository gets a bar drawn like its *Languages* tab, in light and
