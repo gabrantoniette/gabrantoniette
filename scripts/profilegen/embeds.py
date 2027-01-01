@@ -1,8 +1,7 @@
 """Where the generated charts live, and the HTML that shows them.
 
-The profile README points at them by relative path. A project's own README
-cannot, so it points at the raw file on this repository's `main`. Either
-way the HTML never changes: the workflow redraws the file behind it, so a
+A project's own README points at the raw file on this repository's `main`.
+The HTML never changes: the workflow redraws the file behind it, so a
 project's README shows its current languages without anyone committing to
 that project.
 """
@@ -15,10 +14,6 @@ RAW = "https://raw.githubusercontent.com/{user}/{user}/main/{path}"
 
 def bar_path(name: str, theme: str) -> str:
     return f"{GENERATED}/languages/{name}-{theme}.svg"
-
-
-def chart_path(kind: str, theme: str) -> str:
-    return f"{GENERATED}/languages-by-{kind}-{theme}.svg"
 
 
 def picture(light: str, dark: str, alt: str, indent: str = "") -> str:

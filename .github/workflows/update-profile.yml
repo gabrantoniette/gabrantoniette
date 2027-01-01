@@ -1,12 +1,10 @@
 name: Update profile README
 
-# Regenerates everything on the profile that comes from the repositories:
-# the three newest public projects, the stack detected from
-# them, the two language donuts and one language bar per public repository.
+# Redraws one language bar per public repository. Each repository's own README
+# embeds its bar from this one. The profile page itself is written by hand.
 #
-# It opens a pull request only when something actually changed, merges it
-# itself, and keeps a single one open at a time. Dates on the page do not
-# need a run at all -- they come from live badges.
+# It opens a pull request only when a bar actually changed, merges it itself,
+# and keeps a single one open at a time.
 
 on:
   schedule:
@@ -14,7 +12,6 @@ on:
   push:
     branches: [main]
     paths:
-      - "content/**"
       - "scripts/**"
       - ".github/workflows/update-profile.yml"
   workflow_dispatch:
@@ -63,7 +60,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           git checkout -B "$branch"
-          git add README.md assets/generated
+          git add assets/generated
           git commit -m "chore: atualiza o perfil a partir dos repositorios"
 
           # One long-lived branch, one open pull request. A second run before

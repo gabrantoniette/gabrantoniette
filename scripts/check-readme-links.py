@@ -4,8 +4,8 @@
 Usage:
     python scripts/check-readme-links.py
 
-Exits 1 if any image is down. Free stats-card services disappear without
-warning and the README breaks silently when they do -- this check exists so
+Exits 1 if any image is down. An image can disappear without warning
+and the README breaks silently when it does -- this check exists so
 you don't find out from someone else's screenshot.
 
 It catches three shapes of failure:
@@ -93,7 +93,6 @@ def main() -> int:
     print()
     if failures:
         print(f"{len(failures)} of {len(urls)} images are broken.")
-        print("To host your own cards: docs/self-host-stats.md")
         return 1
 
     print(f"all {len(urls)} images responded.")

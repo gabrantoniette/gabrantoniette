@@ -1,4 +1,4 @@
-"""The charts name every language, fit their frame, and draw the same bytes twice."""
+"""The bars name every language and draw the same bytes twice."""
 
 from __future__ import annotations
 
@@ -14,54 +14,8 @@ EIGHT = [
 ]
 
 
-def test_the_donut_names_every_language_with_its_share():
-    svg = charts.donut_card("Top Languages by Repo", EIGHT, COLORS, "light")
-    for name, _ in EIGHT:
-        assert f">{name} " in svg
-    assert ">Mako &lt;0.1%<" in svg
-
-
-def test_the_donut_is_valid_svg_in_both_themes():
-    for theme in charts.CARD_THEMES:
-        ET.fromstring(charts.donut_card("Top Languages by Commit", EIGHT, COLORS, theme))
-
-
-def test_the_donut_copies_the_frame_of_the_cards_beside_it():
-    """340 by 200, the github_dark background and border."""
-    svg = charts.donut_card("Top Languages by Repo", EIGHT, COLORS, "dark")
-    assert 'width="340" height="200"' in svg
-    assert 'fill="#0d1117"' in svg
-    assert 'stroke="#2e343b"' in svg
-
-
-def test_eight_legend_rows_fit_inside_the_card():
-    svg = charts.donut_card("Top Languages by Repo", EIGHT, COLORS, "light")
-    bottoms = [float(y) + float(h) for y, h in re.findall(r'<rect x="30" y="([\d.]+)" width="\d+" height="(\d+)"', svg)]
-    assert len(bottoms) == 8
-    assert max(bottoms) < charts.CARD_H - 4
-
-
-def test_one_slice_per_language():
-    svg = charts.donut_card("Top Languages by Repo", EIGHT, COLORS, "light")
-    assert svg.count("<path ") == 8
-
-
-def test_a_single_language_is_a_whole_ring():
-    """An arc from a point back to itself draws nothing, so one language is a circle."""
-    svg = charts.donut_card("Top Languages by Repo", [("Python", 1.0)], COLORS, "light")
-    assert "<path " not in svg
-    assert '<circle cx="255" cy="120"' in svg
-
-
-def test_the_chart_says_what_it_shows_to_a_screen_reader():
-    svg = charts.donut_card("Top Languages by Repo", EIGHT[:2], COLORS, "light")
-    assert "<title id=\"title\">Top Languages by Repo: Python 50.2%, JavaScript 26.0%</title>" in svg
-
-
 def test_the_same_input_draws_the_same_bytes():
     """Otherwise the workflow would commit on every run for nothing."""
-    first = charts.donut_card("Top Languages by Repo", EIGHT, COLORS, "light")
-    assert charts.donut_card("Top Languages by Repo", EIGHT, COLORS, "light") == first
     assert charts.language_bar("demo", EIGHT, COLORS, "dark") == charts.language_bar("demo", EIGHT, COLORS, "dark")
 
 
