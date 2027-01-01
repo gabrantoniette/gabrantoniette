@@ -64,48 +64,6 @@ def ranked(totals: dict[str, float]) -> list[tuple[str, float]]:
     return sorted(((name, value / whole) for name, value in totals.items()), key=lambda item: (-item[1], item[0]))
 
 
-def by_repo(repos) -> list[tuple[str, float]]:
-    """Each repository counts once, split by its own language mix.
-
-    Summing raw bytes instead would let the largest repository decide the
-    chart on its own. Weighting every project the same answers the question
-    the title asks: across my projects, what do I write?
-    """
-    totals: dict[str, float] = {}
-    for repo in repos:
-        for name, share in repo.language_shares().items():
-            totals[name] = totals.get(name, 0.0) + share
-    return ranked(totals)
-
-
-def by_commit(repos) -> list[tuple[str, float]]:
-    """Each repository weighs as many commits as its owner made there.
-
-    A commit is attributed to the repository's languages in proportion to
-    their bytes. Attributing it to the files it actually touched would cost
-    one API call per commit; this costs one per repository and still counts
-    every language, which the card it replaces did not.
-    """
-    totals: dict[str, float] = {}
-    for repo in repos:
-        for name, share in repo.language_shares().items():
-            totals[name] = totals.get(name, 0.0) + share * repo.commits
-    return ranked(totals)
-
-
-def top(shares: list[tuple[str, float]], limit: int) -> list[tuple[str, float]]:
-    """Keep the `limit` largest entries, rescaled so the ring still closes.
-
-    The rest are dropped rather than folded into an "Other" slice: the card
-    answers which languages lead, and their shares are read against each other.
-    """
-    kept = shares[:limit]
-    whole = sum(share for _, share in kept)
-    if not whole:
-        return kept
-    return [(name, share / whole) for name, share in kept]
-
-
 def percent(share: float) -> str:
     """One decimal, like the Languages tab, without ever printing a 0.0%."""
     value = share * 100

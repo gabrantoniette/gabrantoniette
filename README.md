@@ -1,57 +1,13 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/motion/hero-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/motion/hero-light.svg">
-    <img src="assets/motion/hero-light.svg" width="100%" alt="Gabriel Antoniette, AI Engineer: LLM apps, RAG and evaluation. I build LLM systems that cite their sources, measure themselves and refuse when the evidence isn't there.">
-  </picture>
-</p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/headings/header-dark.svg"><img src="assets/headings/header-light.svg" alt="From Brazil. Gabriel Antoniette, Data &amp; AI Engineer" width="100%"></picture></p>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&weight=500&size=21&pause=1200&color=4A7DBF&center=true&vCenter=true&width=680&height=40&lines=AI+engineer+with+3%2B+years+in+data+engineering;LLM+apps%2C+RAG+and+evaluation%2C+tested+in+public;Postgrad+in+Software+Engineering+in+Applied+AI;Everything+I+learn+gets+shipped+in+public" alt="AI engineer with 3+ years in data engineering. LLM apps, RAG and evaluation, tested in public. Postgrad in Software Engineering with Applied AI. Everything I learn gets shipped in public.">
+  🟢 Open to <b>Data Engineering</b> and <b>AI Engineering</b> roles<br>
+  <a href="https://www.linkedin.com/in/gabriel-antoniette/">LinkedIn</a> · <a href="mailto:gabrantoniette@gmail.com">Email</a>
 </p>
 
-<p align="center">
-  <a href="https://www.linkedin.com/in/gabriel-antoniette/">
-    <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="Gabriel Antoniette on LinkedIn">
-  </a>
-  <a href="mailto:gabrantoniette@gmail.com">
-    <img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email Gabriel Antoniette">
-  </a>
-  <img src="https://img.shields.io/badge/Based%20in-Brazil-FFDF00?style=for-the-badge&labelColor=009C3B" alt="Based in Brazil">
-  <img src="https://img.shields.io/badge/Open_to-AI_Engineering_roles-4A7DBF?style=for-the-badge" alt="Open to AI engineering roles">
-</p>
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/headings/about-dark.svg"><img src="assets/headings/about-light.svg" alt="About"></picture></h2>
 
----
-
-### What I ship
-
-Writing the code is the easy part now. What I care about is the product at the end: an answer someone can check, a cost someone can predict, an agent someone can follow.
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/motion/ship-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/motion/ship-light.svg">
-    <img src="assets/motion/ship-light.svg" width="100%" alt="What I ship. Answers you can trust: a GraphRAG that checks every citation and refuses weak evidence, 19 of 19 formats, recall@6 from 0.81 to 0.88. The right model per request: a gateway that routes by price, latency or throughput with fallback. Agents you can follow: LangGraph state graphs and MCP agents measured by an eval harness, 3 of 3 scenarios.">
-  </picture>
-</p>
-
----
-
-### About
-
-AI engineer with 3+ years in data engineering and analytics. I spent those years making sure data was right before anyone made a decision with it. Now I do the same one layer up, for models.
-
-By day my title is Data Quality Analyst on a Mastercard project, and the work is model evaluation: I find where a production transaction-classification model gets things wrong (accuracy by category, context errors, whether its stated justification holds, regressions over time) and hand refined datasets back to the ML team.
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/motion/dayjob-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/motion/dayjob-light.svg">
-    <img src="assets/motion/dayjob-light.svg" width="100%" alt="In production on a Mastercard project: 80,000+ records a month standardized and validated, 20,000 transaction batches a week checked before they reach a production classifier, and two Databricks dashboards tracking where the model errs.">
-  </picture>
-</p>
-
-On my own time I build the other half in public: a GraphRAG that refuses unsupported answers, a gateway that routes each request to the right model, and agent workflows with LangGraph and MCP. Each one ships with tests and the numbers that came out of them, including the ones that went badly.
+I'm a data engineer with 4+ years of experience in cloud pipelines, data transformation and data quality. My most relevant chapter was an Intel project for Demand Planning and Supply Chain, where I supported more than 50 Azure Data Factory pipelines, built SQL and PySpark metrics on a Databricks medallion architecture and helped validate the migration from SAP HANA to Azure. Today I'm specializing in AI engineering, and the project that best shows it is ExpenseBot, a chat bot where the model understands what I write and the code decides what gets written to my spreadsheets.
 
 ```python
 from dataclasses import dataclass
@@ -59,144 +15,57 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class Gabriel:
-    role: str = "AI Engineer: LLM apps, RAG and evaluation"
-    day_job: str = "Data Quality Analyst, evaluating a production model (Mastercard project)"
-    ships: tuple[str, ...] = ("GraphRAG with answer checks", "LLM routing gateway", "LangGraph + MCP agents")
-    evaluates_with: tuple[str, ...] = ("golden sets", "recall@k", "nDCG", "eval harnesses")
-    background: tuple[str, ...] = ("3+ years in data engineering and analytics", "Databricks", "Azure", "BI")
-    education: tuple[str, ...] = (
-        "Technologist Degree (2-year undergraduate): Data Science, FIAP",
-        "Postgraduate, in progress: Software Engineering with Applied AI, UNIPDS",
+    role: str = "Data & AI Engineer"
+    experience: str = "4+ years in cloud pipelines and data quality"
+    open_to: tuple = ("Data Engineering", "AI Engineering")
+    education: tuple = (
+        "Technologist Degree in Data Science, FIAP",
+        "Postgrad in Software Engineering with Applied AI, UNIPDS (in progress)",
     )
-    languages: tuple[str, ...] = ("Portuguese (native)", "English (full professional proficiency)")
-
-    def open_to(self) -> list[str]:
-        return ["AI engineering roles"]
+    languages: tuple = ("Portuguese (native)", "English (professional)")
+    based_in: str = "Brazil"
 ```
 
----
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/headings/selected-work-dark.svg"><img src="assets/headings/selected-work-light.svg" alt="Selected work"></picture></h2>
 
-### Stack
+### ExpenseBot `private`
 
-<!-- stack:start -->
-**AI and Python**
+*the LLM understands, code decides and writes*
 
-<p>
-  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/LangGraph-7FC8FF?style=flat-square&logo=langgraph&logoColor=black" alt="LangGraph">
-  <img src="https://img.shields.io/badge/LangChain-7FC8FF?style=flat-square&logo=langchain&logoColor=black" alt="LangChain">
-  <img src="https://img.shields.io/badge/Anthropic_API-D97757?style=flat-square&logo=anthropic&logoColor=white" alt="Anthropic API">
-  <img src="https://img.shields.io/badge/MCP-000000?style=flat-square&logo=modelcontextprotocol&logoColor=white" alt="Model Context Protocol">
-</p>
+A chat bot that records, queries and undoes expenses in my Excel spreadsheets. The model only turns the sentence into structured data; the code is what writes to the spreadsheet and calculates the numbers.
 
-**Backend and data**
-
-<p>
-  <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI">
-  <img src="https://img.shields.io/badge/Fastify-000000?style=flat-square&logo=fastify&logoColor=white" alt="Fastify">
-  <img src="https://img.shields.io/badge/SQL-4479A1?style=flat-square&logo=postgresql&logoColor=white" alt="SQL">
-  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL">
-  <img src="https://img.shields.io/badge/Neo4j-4581C3?style=flat-square&logo=neo4j&logoColor=white" alt="Neo4j">
-</p>
-
-**Infrastructure**
-
-<p>
-  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker">
-  <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white" alt="GitHub Actions">
-  <img src="https://img.shields.io/badge/Grafana-F46800?style=flat-square&logo=grafana&logoColor=white" alt="Grafana">
-  <img src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white" alt="Git">
-</p>
-
-**Frontend, when the project needs one**
-
-<p>
-  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript">
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript">
-  <img src="https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React">
-  <img src="https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js">
-  <img src="https://img.shields.io/badge/Vitest-6E9F18?style=flat-square&logo=vitest&logoColor=white" alt="Vitest">
-</p>
-
-**From the data years**
-
-<p>
-  <img src="https://img.shields.io/badge/Databricks-FF3621?style=flat-square&logo=databricks&logoColor=white" alt="Databricks">
-  <img src="https://img.shields.io/badge/PySpark-E25A1C?style=flat-square&logo=apachespark&logoColor=white" alt="PySpark">
-  <img src="https://img.shields.io/badge/Azure-0078D4?style=flat-square&logo=microsoftazure&logoColor=white" alt="Microsoft Azure">
-  <img src="https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=&logoColor=white" alt="Amazon Web Services">
-  <img src="https://img.shields.io/badge/Snowflake-29B5E8?style=flat-square&logo=snowflake&logoColor=white" alt="Snowflake">
-</p>
-<!-- stack:end -->
-
----
-
-### Shipped in public
-
-The three newest public projects, picked and redrawn by this repository's own workflow.
-
-<!-- projects:start -->
-#### [LangChain Implementation](https://github.com/gabrantoniette/lang-chain-implementation): a chat endpoint that routes by intent
-
-<p>
-  <a href="https://github.com/gabrantoniette/lang-chain-implementation">
-    <img src="https://img.shields.io/badge/Repository-lang--chain--implementation-1F3864?style=flat-square&logo=github&logoColor=white" alt="lang-chain-implementation repository">
-  </a>
-  <img src="https://img.shields.io/github/last-commit/gabrantoniette/lang-chain-implementation?style=flat-square&color=4A7DBF" alt="Date of the last commit">
-</p>
-
-<p>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/generated/languages/lang-chain-implementation-dark.svg">
-    <img src="assets/generated/languages/lang-chain-implementation-light.svg" alt="Languages in lang-chain-implementation, by share of code">
-  </picture>
-</p>
-
-A Fastify endpoint backed by a LangGraph.js state graph. A question comes in at `POST /chat`, a first node works out what the message is asking for, and a conditional edge sends it to the node that handles it: make it uppercase, make it lowercase, or answer that the command is unknown. Every branch ends in the same node, which turns the result into the reply.
-
-The commands are deliberately trivial, because the point is the graph itself: typed state, conditional routing and one node per responsibility. The intent step is keyword matching today, not a model, and the README says so. The graph also opens in LangSmith Studio with Chat mode available, which is what pushed me to build the state on `MessagesZodState`.
+<sub>TypeScript · LangGraph · OpenRouter · PostgreSQL · zod</sub>
 
 <details>
-<summary><b>Decisions worth the click</b></summary>
+<summary>How it works, and why</summary>
 
 <br>
 
-- **State built on `MessagesZodState`.** It exposes `langgraph_type: "messages"` in the schema, which is what makes LangSmith Studio offer Chat mode; `output` and `command` have defaults so a client only has to send messages.
-- **Routing is a conditional edge, not an `if` inside a node.** The intent node only labels the message; the graph decides where it goes, so adding a command means adding a node and a branch.
-- **Three end-to-end tests through Fastify's `inject()`.** Upper case, lower case and unknown command run in-process, with no open port and no network.
+- **LangGraph flow:** guardrails, understanding, resolution and writing as separate nodes, with the model's output validated by zod.
+- **Two-layer guardrails:** code rules against prompt injection, including disguised attacks, then an LLM judge.
+- **Safe writes:** edits only what it needs, checks the result cell by cell and backs up the file first.
+- **Privacy and access:** the model never sees spreadsheet rows; password, idle lock and a cap on how much data is shown.
+- **Asks, never guesses:** missing details become questions, with undo and a review mode for gaps and duplicates.
+- **Analytics:** a PostgreSQL copy of the spreadsheets, queried only with SQL fixed in code.
 
 </details>
 
-<p>
-  <code>TypeScript</code> <code>Node.js</code> <code>Fastify</code> <code>LangGraph</code> <code>LangChain</code>
-</p>
+### [LLMs APIs Integrations](https://github.com/gabrantoniette/LLMs-APIs-integrations)
+
+*a gateway that picks the model*
+
+Ranks models by price, latency or throughput and falls back on failure.
+
+<sub>TypeScript · Fastify · OpenRouter</sub>
+
+<details>
+<summary>How it works, and why</summary>
 
 <br>
-
-#### [LLMs APIs Integrations](https://github.com/gabrantoniette/LLMs-APIs-integrations): a gateway that picks the model so the client doesn't
-
-<p>
-  <a href="https://github.com/gabrantoniette/LLMs-APIs-integrations">
-    <img src="https://img.shields.io/badge/Repository-LLMs--APIs--integrations-1F3864?style=flat-square&logo=github&logoColor=white" alt="LLMs-APIs-integrations repository">
-  </a>
-  <img src="https://img.shields.io/github/last-commit/gabrantoniette/LLMs-APIs-integrations?style=flat-square&color=4A7DBF" alt="Date of the last commit">
-</p>
-
-<p>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/generated/languages/LLMs-APIs-integrations-dark.svg">
-    <img src="assets/generated/languages/LLMs-APIs-integrations-light.svg" alt="Languages in LLMs-APIs-integrations, by share of code">
-  </picture>
-</p>
 
 A collection of reference implementations for putting an LLM behind an HTTP API. The first one is a small Fastify gateway: the client posts a question, and the gateway sends it to OpenRouter with an ordered list of candidate models. OpenRouter falls back through the list and picks the provider by price, latency or throughput, and the response says which model actually answered.
 
 The routing policy lives in one config file, so changing the fallback order or the sort strategy never touches the service code. The gateway refuses to start without an API key, and the repository's `main` is protected behind a CI check.
-
-<details>
-<summary><b>Decisions worth the click</b></summary>
-
-<br>
 
 - **Model fallback and provider sorting are delegated to OpenRouter.** The gateway sends `models[]` plus `provider.sort`; it doesn't reimplement retries.
 - **The response names the model that answered.** A client can always tell which fallback it got.
@@ -204,124 +73,41 @@ The routing policy lives in one config file, so changing the fallback order or t
 
 </details>
 
-<p>
-  <code>TypeScript</code> <code>Node.js</code> <code>Fastify</code> <code>OpenRouter</code>
-</p>
+### [Students Categorization](https://github.com/gabrantoniette/students-categorization)
 
-<br>
+*from a dirty CSV to a neural network*
 
-#### [RAG Implementation](https://github.com/gabrantoniette/rag-implementation): a GraphRAG that checks its own answers
+A medallion pipeline in Python validates 10,000 messy rows against a data contract and feeds the valid ones to a TensorFlow.js network in Node.
 
-<p>
-  <a href="https://github.com/gabrantoniette/rag-implementation">
-    <img src="https://img.shields.io/badge/Repository-rag--implementation-1F3864?style=flat-square&logo=github&logoColor=white" alt="rag-implementation repository">
-  </a>
-  <img src="https://img.shields.io/github/last-commit/gabrantoniette/rag-implementation?style=flat-square&color=4A7DBF" alt="Date of the last commit">
-</p>
-
-<p>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/generated/languages/rag-implementation-dark.svg">
-    <img src="assets/generated/languages/rag-implementation-light.svg" alt="Languages in rag-implementation, by share of code">
-  </picture>
-</p>
-
-A reusable GraphRAG in TypeScript. It loads documents into Neo4j (a vector index, a fulltext index and an entity graph), retrieves with vector and fulltext search fused together and expanded through the graph, and makes a single call to a free OpenRouter model. Then the answer is checked locally: every citation has to exist in the retrieved context, and every sentence is compared by embedding similarity with the passages it cites.
-
-I built it around one question, can I trust this answer? A question the corpus can't answer is refused before the model is even called, and the Sources section is built by code from validated citations, never written by the model. The README reports numbers from commands in the repository, including the ones that went badly.
+<sub>Python · pandas · JavaScript · TensorFlow.js · Node.js</sub>
 
 <details>
-<summary><b>Decisions worth the click</b></summary>
+<summary>How it works, and why</summary>
 
 <br>
 
-- **A refusal is a correct answer.** An evidence gate refuses when the best passage scores below a threshold, which saves quota and avoids invention.
-- **Zero cost, enforced.** Only free OpenRouter models are allowed, and a non-free one is refused before any request is made.
-- **The reranker was not promoted.** Its nDCG@6 was 0.483 against 0.574 for the pass-through baseline, so the repository ships the baseline and says so. Adding the graph raised recall@6 from 0.813 to 0.875.
-- **The domain is data, not code.** Prompts, corpus and evaluation sets live in a domain folder, and a test fails if domain vocabulary leaks into `src/core`.
-- **20+ input formats, each one tested.** PDF with OCR, DOCX, CSV, audio and video go through the same pipeline, and 19 of 19 format fixtures retrieve their gold passage.
-- **An agent can operate it, and that is measured too.** A read-only Grafana MCP queries logs and dashboards, a Playwright MCP drives the chat page and checks console errors and API calls, and a harness of its own (`mcp:eval`) passed all three scenarios: Grafana, Playwright and security.
+A study project that walks the whole path of a classification problem. A Python medallion pipeline takes 10,000 rows of messy, fictional student data, validates them against a JSON data contract and encodes the 6,574 valid students as vectors for a TensorFlow.js network running in Node.
+
+The whole path is done: bronze keeps the CSV as it arrived, silver applies the contract and records why each of the 3,248 rejected rows failed, gold writes the input and output vectors, and a TensorFlow.js network trains on them. Students who sign up later take the same path in files of their own, and the network suggests a category for each of them. What it still doesn't do is test the model on students it has never seen, and the README says so.
+
+- **A contract decides what valid means.** Types, ranges, allowed values and synonyms live in one JSON file, so `sp`, `São Paulo, SP` and `sao paulo - sp` all land on `São Paulo` without an `if` in the cleaning code.
+- **Rejected rows keep their reason.** Silver never drops a bad row silently: it keeps the raw values, the source line and one error column per field, so every rejection traces back to a line of the CSV.
+- **Age is scaled by the contract, not by the data.** Min-max uses the contract's 18 to 65 bounds instead of the dataset's own minimum and maximum, so a new student at prediction time lands on the same scale as the training set.
+- **The sign-up time is the watermark.** A run reads the whole file of new students but adds only the ones who signed up after the last student already in, so running it twice adds nothing. Every line that stays out goes to a quarantine file once, with its reason: invalid, empty, duplicate or late.
+- **The roadmap is public and honest.** Contract, the three layers, training, new students and their categories are checked off; evaluating the model on unseen students is not, and the README lists it as a known issue. A study project that claims to be finished teaches nobody anything.
 
 </details>
 
-<p>
-  <code>TypeScript</code> <code>Neo4j</code> <code>OpenRouter</code> <code>TensorFlow.js</code> <code>Grafana</code> <code>MCP</code>
-</p>
-<!-- projects:end -->
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/headings/toolbox-dark.svg"><img src="assets/headings/toolbox-light.svg" alt="Toolbox"></picture></h2>
 
----
+<table>
+  <tr><td><b>Languages</b></td><td>Python · SQL · TypeScript · JavaScript</td></tr>
+  <tr><td><b>Data engineering</b></td><td>Azure Data Factory · Databricks · PySpark · SAP HANA · Snowflake · Denodo · AutoSys</td></tr>
+  <tr><td><b>AI engineering</b></td><td>RAG · GraphRAG · Agents · LangGraph · LangChain · MCP · Prompt engineering · LLM evaluation · Anthropic API · Gemini API · OpenRouter</td></tr>
+  <tr><td><b>Backend</b></td><td>FastAPI · Fastify · PostgreSQL · Neo4j</td></tr>
+  <tr><td><b>Infra and BI</b></td><td>Docker · GitHub Actions · Azure DevOps · Power BI</td></tr>
+</table>
 
-### GitHub at a glance
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/headings/contributions-dark.svg"><img src="assets/headings/contributions-light.svg" alt="Contributions"></picture></h2>
 
-<!-- cards:start -->
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=gabrantoniette&theme=github_dark">
-    <source media="(prefers-color-scheme: light)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=gabrantoniette&theme=default">
-    <img height="165" src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=gabrantoniette&theme=default" alt="GitHub stats summary for gabrantoniette">
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/generated/languages-by-repo-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/generated/languages-by-repo-light.svg">
-    <img height="165" src="assets/generated/languages-by-repo-light.svg" alt="The three most used languages across my public repositories, each repository weighted equally">
-  </picture>
-</p>
-<!-- cards:end -->
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com/?user=gabrantoniette&hide_border=true&background=0D111700&border=30363D&stroke=30363D&ring=4A7DBF&fire=4A7DBF&currStreakLabel=4A7DBF&sideLabels=8B949E&dates=6E7681&currStreakNum=E6EDF3&sideNums=E6EDF3">
-    <source media="(prefers-color-scheme: light)" srcset="https://streak-stats.demolab.com/?user=gabrantoniette&hide_border=true&background=FFFFFF00&border=D0D7DE&stroke=D0D7DE&ring=1F3864&fire=1F3864&currStreakLabel=1F3864&sideLabels=5A6674&dates=8B949E&currStreakNum=12233F&sideNums=12233F">
-    <img src="https://streak-stats.demolab.com/?user=gabrantoniette&hide_border=true&background=FFFFFF00&border=D0D7DE&stroke=D0D7DE&ring=1F3864&fire=1F3864&currStreakLabel=1F3864&sideLabels=5A6674&dates=8B949E&currStreakNum=12233F&sideNums=12233F" alt="Contribution streak for gabrantoniette">
-  </picture>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=gabrantoniette&theme=github_dark">
-    <source media="(prefers-color-scheme: light)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=gabrantoniette&theme=default">
-    <img width="100%" src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=gabrantoniette&theme=default" alt="Profile summary for gabrantoniette: commits, stars and contributions">
-  </picture>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/generated/languages-by-commit-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/generated/languages-by-commit-light.svg">
-    <img height="165" src="assets/generated/languages-by-commit-light.svg" alt="The three most used languages across my public repositories, weighted by my commits to each">
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=gabrantoniette&theme=github_dark">
-    <source media="(prefers-color-scheme: light)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=gabrantoniette&theme=default">
-    <img height="165" src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=gabrantoniette&theme=default" alt="Time of day when most commits happen">
-  </picture>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gabrantoniette/gabrantoniette/output/pacman-contribution-graph-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/gabrantoniette/gabrantoniette/output/pacman-contribution-graph.svg">
-    <img src="https://raw.githubusercontent.com/gabrantoniette/gabrantoniette/output/pacman-contribution-graph.svg" width="100%" alt="Pac-Man eating my contribution graph, redrawn every day">
-  </picture>
-</p>
-
-<p align="center">
-  <sub>Some of my work lives in private repositories, so these charts tell part of the story, not all of it.</sub>
-</p>
-
----
-
-### Let's talk
-
-If you hire for applied AI, or you're building an LLM product and want a second pair of eyes on how you evaluate it, the inbox is open.
-
-<p>
-  <a href="https://www.linkedin.com/in/gabriel-antoniette/">
-    <img src="https://img.shields.io/badge/Message%20on%20LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="Message Gabriel on LinkedIn">
-  </a>
-  <a href="mailto:gabrantoniette@gmail.com">
-    <img src="https://img.shields.io/badge/Send%20an%20email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Send Gabriel an email">
-  </a>
-</p>
-
-<sub>The animated figures on this page are drawn in code by <a href="scripts/draw-motion.py">scripts/draw-motion.py</a>, and the Pac-Man game by a daily workflow. The language charts and the project language bars are drawn by this repository from my public repositories. The other stats cards are served by third-party open source projects. To host your own, see <a href="docs/self-host-stats.md">docs/self-host-stats.md</a>.</sub>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gabrantoniette/gabrantoniette/output/snake-dark.svg"><img src="https://raw.githubusercontent.com/gabrantoniette/gabrantoniette/output/snake-light.svg" alt="A snake eating my contribution graph, redrawn every day" width="100%"></picture>

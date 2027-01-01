@@ -48,50 +48,6 @@ def test_shares_match_the_languages_tab():
     assert repo.language_shares() == {"Python": 0.8, "JavaScript": 0.2}
 
 
-def test_by_repo_weighs_every_repository_the_same():
-    """A huge Python repository must not drown a small JavaScript one."""
-    big = make_repo(languages={"Python": 1_000_000})
-    small = make_repo(languages={"JavaScript": 1_000})
-    assert languages.by_repo([big, small]) == [("JavaScript", 0.5), ("Python", 0.5)]
-
-
-def test_by_repo_keeps_the_minor_languages():
-    """The old card counted one language per repository. These count in full."""
-    repo = make_repo(languages={"Python": 80, "JavaScript": 15, "CSS": 5})
-    names = [name for name, _ in languages.by_repo([repo])]
-    assert names == ["Python", "JavaScript", "CSS"]
-
-
-def test_by_commit_weighs_each_repository_by_its_commits():
-    python = make_repo(languages={"Python": 100}, commits=30)
-    javascript = make_repo(languages={"JavaScript": 100}, commits=10)
-    shares = dict(languages.by_commit([python, javascript]))
-    assert shares == {"Python": 0.75, "JavaScript": 0.25}
-
-
-def test_by_commit_splits_a_commit_across_the_repository_languages():
-    repo = make_repo(languages={"Python": 60, "TypeScript": 40}, commits=10)
-    assert languages.by_commit([repo]) == [("Python", 0.6), ("TypeScript", 0.4)]
-
-
-def test_empty_input_draws_nothing():
-    assert languages.by_repo([make_repo(languages={})]) == []
-    assert languages.by_commit([make_repo(languages={"Python": 1}, commits=0)]) == []
-
-
-def test_top_keeps_the_leaders_and_rescales_them_to_close_the_ring():
-    shares = [("Python", 0.5), ("JavaScript", 0.2), ("TypeScript", 0.1), ("HTML", 0.1), ("CSS", 0.1)]
-    kept = languages.top(shares, 3)
-    assert [name for name, _ in kept] == ["Python", "JavaScript", "TypeScript"]
-    assert sum(share for _, share in kept) == pytest.approx(1.0)
-    assert kept[0][1] == pytest.approx(0.625)
-
-
-def test_top_leaves_a_short_list_alone():
-    shares = [("Python", 0.7), ("JavaScript", 0.3)]
-    assert languages.top(shares, 3) == shares
-
-
 def test_percent_reads_like_the_languages_tab():
     assert languages.percent(0.8) == "80.0%"
     assert languages.percent(0.0041) == "0.4%"
