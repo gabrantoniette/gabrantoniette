@@ -1,4 +1,4 @@
-name: Update profile README
+name: Redraw the language bars
 
 # Redraws one language bar per public repository. Each repository's own README
 # embeds its bar from this one. The profile page itself is written by hand.
@@ -29,14 +29,14 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
       - name: Run the tests
-        # A broken renderer must not reach the README.
+        # A broken renderer must not reach the projects' READMEs.
         run: |
           python -m pip install --quiet pytest
           python -m pytest tests/ -q
@@ -61,7 +61,7 @@ jobs:
 
           git checkout -B "$branch"
           git add assets/generated
-          git commit -m "chore: atualiza o perfil a partir dos repositorios"
+          git commit -m "chore: atualiza as barras de linguagem dos projetos"
 
           # One long-lived branch, one open pull request. A second run before
           # the first is merged updates that pull request instead of stacking
@@ -75,7 +75,11 @@ jobs:
           fi
 
           if [ -z "$open" ]; then
-            open=$(gh pr create               --base main               --head "$branch"               --title "chore: atualiza o perfil a partir dos repositorios"               --body-file "${{ runner.temp }}/report.md")
+            open=$(gh pr create \
+              --base main \
+              --head "$branch" \
+              --title "chore: atualiza as barras de linguagem dos projetos" \
+              --body-file "${{ runner.temp }}/report.md")
           else
             gh pr edit "$open" --body-file "${{ runner.temp }}/report.md"
           fi
