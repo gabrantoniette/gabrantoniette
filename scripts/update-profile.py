@@ -53,16 +53,15 @@ def differs(path: Path, text: str) -> bool:
     return not path.exists() or path.read_text(encoding="utf-8") != text
 
 
-def report_for(redrawn, missing) -> str:
+def report_for(redrawn: list[Path], stale: list[Path], missing: list[str]) -> str:
     lines: list[str] = []
 
     if missing:
-        lines.append(missing_report(missing))
-        lines.append("")
+        lines += [missing_report(missing), ""]
 
-    if redrawn:
-        lines.append("**Redrawn**")
-        lines.extend(f"- `{name}`" for name in redrawn)
+    for title, paths in (("Redrawn", redrawn), ("Removed", stale)):
+        if paths:
+            lines += [f"**{title}**", *(f"- `{path.relative_to(ROOT).as_posix()}`" for path in paths), ""]
 
     return "\n".join(lines).strip() or "Nothing moved."
 
@@ -113,9 +112,14 @@ def main() -> int:
     stale = stale_bars(files)
     changed = bool(redrawn) or bool(stale)
 
-    missing = [repo.name for repo in repos if not embeds.has_language_bar(github.fetch_readme(USER, repo.name), repo.name)]
+    # A repository with no detected language has no bar to point at.
+    missing = [
+        repo.name
+        for repo in repos
+        if repo.languages and not embeds.has_language_bar(github.fetch_readme(USER, repo.name), repo.name)
+    ]
 
-    report = report_for([path.relative_to(ROOT).as_posix() for path in redrawn + stale], missing)
+    report = report_for(redrawn, stale, missing)
 
     print(f"readmes without a language bar: {', '.join(missing) or 'none'}")
     print(f"changed: {changed}")

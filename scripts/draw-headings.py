@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import io
 from functools import cache
+from html import escape
 from pathlib import Path
 
 import uharfbuzz as hb
@@ -53,6 +54,9 @@ def run(text: str, name: str, size: float, color: str, tracking: float = 0) -> t
     buffer.add_str(text)
     buffer.guess_segment_properties()
     hb.shape(shaper, buffer)
+    for info in buffer.glyph_infos:
+        if info.codepoint == 0:
+            raise ValueError(f"{name} has no glyph for {text[info.cluster]!r}")
 
     glyphs, order = font.getGlyphSet(), font.getGlyphOrder()
     scale = size / font["head"].unitsPerEm
@@ -69,6 +73,7 @@ def run(text: str, name: str, size: float, color: str, tracking: float = 0) -> t
 
 
 def svg(width: float, height: int, label: str, body: str) -> str:
+    label = escape(label)
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width:.0f}" height="{height}" '
         f'viewBox="0 0 {width:.0f} {height}" role="img" aria-label="{label}">\n'
@@ -87,7 +92,7 @@ def header(theme: dict) -> str:
     for text, font, size, color, tracking, baseline in lines:
         paths, length = run(text, font, size, color, tracking)
         body.append(f'<g transform="translate({(width - length) / 2:.2f} {baseline})">{paths}</g>')
-    return svg(width, 150, "From Brazil. Gabriel Antoniette, Data &amp; AI Engineer", "\n".join(body))
+    return svg(width, 150, "From Brazil. Gabriel Antoniette, Data & AI Engineer", "\n".join(body))
 
 
 def section(number: int, title: str, theme: dict) -> str:
