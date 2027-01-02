@@ -1,4 +1,4 @@
-<p><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/headings/header-narrow-dark.svg"><source media="(max-width: 600px)" srcset="assets/headings/header-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/headings/header-dark.svg"><img src="assets/headings/header-light.svg" alt="From Brazil. Gabriel Antoniette, Data &amp; AI Engineer"></picture></p>
+<p><picture><source media="(min-width: 601px) and (prefers-color-scheme: dark)" srcset="assets/headings/header-dark.svg"><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/headings/header-narrow-dark.svg"><source media="(max-width: 600px)" srcset="assets/headings/header-narrow-light.svg"><img src="assets/headings/header-light.svg" alt="From Brazil. Gabriel Antoniette, Data &amp; AI Engineer"></picture></p>
 
 <p><a href="https://www.linkedin.com/in/gabriel-antoniette/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/headings/linkedin-dark.svg"><img src="assets/headings/linkedin-light.svg" alt="LinkedIn"></picture></a>&nbsp; <a href="mailto:gabrantoniette@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/headings/email-dark.svg"><img src="assets/headings/email-light.svg" alt="Email"></picture></a></p>
 
@@ -8,9 +8,9 @@ Open to **Data Engineering** and **AI Engineering** roles
 
 I'm a data engineer moving deeper into AI engineering. I like systems where the model understands and the code decides.
 
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/drawings/facts-narrow-dark.svg"><source media="(max-width: 600px)" srcset="assets/drawings/facts-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/drawings/facts-dark.svg"><img src="assets/drawings/facts-light.svg" alt="4+ years in cloud pipelines, data transformation and data quality. 50+ Azure Data Factory pipelines supported in an Intel supply chain project. 10+ reports built for end users: executives, business teams, the People team and my own team. SAP to Azure: I helped migrate a system from HANA to Azure, building and validating metrics across the layers, and monitoring pipelines and master data."></picture>
+<picture><source media="(min-width: 601px) and (prefers-color-scheme: dark)" srcset="assets/drawings/facts-dark.svg"><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/drawings/facts-narrow-dark.svg"><source media="(max-width: 600px)" srcset="assets/drawings/facts-narrow-light.svg"><img src="assets/drawings/facts-light.svg" alt="4+ years in cloud pipelines, data transformation and data quality. 50+ Azure Data Factory pipelines supported in an Intel supply chain project. 10+ reports built for end users: executives, business teams, the People team and my own team. SAP to Azure: I helped migrate a system from HANA to Azure, building and validating metrics across the layers, and monitoring pipelines and master data."></picture>
 
-<h2><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/headings/selected-work-narrow-dark.svg"><source media="(max-width: 600px)" srcset="assets/headings/selected-work-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/headings/selected-work-dark.svg"><img src="assets/headings/selected-work-light.svg" alt="Selected work, the coolest part of all"></picture></h2>
+<h2><picture><source media="(min-width: 601px) and (prefers-color-scheme: dark)" srcset="assets/headings/selected-work-dark.svg"><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/headings/selected-work-narrow-dark.svg"><source media="(max-width: 600px)" srcset="assets/headings/selected-work-narrow-light.svg"><img src="assets/headings/selected-work-light.svg" alt="Selected work, the coolest part of all"></picture></h2>
 
 ### ExpenseBot `private`
 
@@ -18,7 +18,7 @@ A chat bot that records, queries and undoes expenses in my Excel spreadsheets.
 
 <sub>TypeScript · LangGraph · OpenRouter · PostgreSQL · zod</sub>
 
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/drawings/expensebot-narrow-dark.svg"><source media="(max-width: 600px)" srcset="assets/drawings/expensebot-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/drawings/expensebot-dark.svg"><img src="assets/drawings/expensebot-light.svg" alt="I write “Lunch, 32 reais, today”. The model understands item, amount and date. The code writes the row."></picture>
+<picture><source media="(min-width: 601px) and (prefers-color-scheme: dark)" srcset="assets/drawings/expensebot-dark.svg"><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/drawings/expensebot-narrow-dark.svg"><source media="(max-width: 600px)" srcset="assets/drawings/expensebot-narrow-light.svg"><img src="assets/drawings/expensebot-light.svg" alt="I write “Lunch, 32 reais, today”. The model understands item, amount and date. The code writes the row."></picture>
 
 <details>
 <summary>How it works, and why</summary>
@@ -40,7 +40,7 @@ Ranks models by price, latency or throughput and falls back on failure.
 
 <sub>TypeScript · Fastify · OpenRouter</sub>
 
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/drawings/gateway-narrow-dark.svg"><source media="(max-width: 600px)" srcset="assets/drawings/gateway-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/drawings/gateway-dark.svg"><img src="assets/drawings/gateway-light.svg" alt="The client asks one question. The gateway ranks the models: the first fails, the second answers. The client gets the answer, and which model gave it."></picture>
+<picture><source media="(min-width: 601px) and (prefers-color-scheme: dark)" srcset="assets/drawings/gateway-dark.svg"><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/drawings/gateway-narrow-dark.svg"><source media="(max-width: 600px)" srcset="assets/drawings/gateway-narrow-light.svg"><img src="assets/drawings/gateway-light.svg" alt="The client asks one question. The gateway ranks the models: the first fails, the second answers. The client gets the answer, and which model gave it."></picture>
 
 <details>
 <summary>How it works, and why</summary>
@@ -63,7 +63,7 @@ A medallion pipeline that feeds clean data to a neural network.
 
 <sub>Python · pandas · JavaScript · TensorFlow.js · Node.js</sub>
 
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/drawings/students-narrow-dark.svg"><source media="(max-width: 600px)" srcset="assets/drawings/students-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/drawings/students-dark.svg"><img src="assets/drawings/students-light.svg" alt="Bronze: 10,000 messy rows, as they arrived. Silver: 6,574 valid under the data contract. Gold: vectors that train a TensorFlow.js network."></picture>
+<picture><source media="(min-width: 601px) and (prefers-color-scheme: dark)" srcset="assets/drawings/students-dark.svg"><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/drawings/students-narrow-dark.svg"><source media="(max-width: 600px)" srcset="assets/drawings/students-narrow-light.svg"><img src="assets/drawings/students-light.svg" alt="Bronze: 10,000 messy rows, as they arrived. Silver: 6,574 valid under the data contract. Gold: vectors that train a TensorFlow.js network."></picture>
 
 <details>
 <summary>How it works, and why</summary>
@@ -103,7 +103,7 @@ The whole path is done: bronze keeps the CSV as it arrived, silver applies the c
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gabrantoniette/gabrantoniette/output/snake-dark.svg"><img src="https://raw.githubusercontent.com/gabrantoniette/gabrantoniette/output/snake-light.svg" alt="A snake eating my contribution graph, redrawn every day" width="100%"></picture>
 
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/generated/stats-narrow-dark.svg"><source media="(max-width: 600px)" srcset="assets/generated/stats-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/generated/stats-dark.svg"><img src="assets/generated/stats-light.svg" alt="My public repositories, commits and pull requests, and my top 3 languages, recounted every day"></picture>
+<picture><source media="(min-width: 601px) and (prefers-color-scheme: dark)" srcset="assets/generated/stats-dark.svg"><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/generated/stats-narrow-dark.svg"><source media="(max-width: 600px)" srcset="assets/generated/stats-narrow-light.svg"><img src="assets/generated/stats-light.svg" alt="My public repositories, commits and pull requests, and my top 3 languages, recounted every day"></picture>
 
 ```python
 gabriel = {
@@ -116,6 +116,6 @@ gabriel = {
 }
 ```
 
-<p><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/headings/closing-narrow-dark.svg"><source media="(max-width: 600px)" srcset="assets/headings/closing-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/headings/closing-dark.svg"><img src="assets/headings/closing-light.svg" alt="Need someone for your data or AI team?"></picture></p>
+<p><picture><source media="(min-width: 601px) and (prefers-color-scheme: dark)" srcset="assets/headings/closing-dark.svg"><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/headings/closing-narrow-dark.svg"><source media="(max-width: 600px)" srcset="assets/headings/closing-narrow-light.svg"><img src="assets/headings/closing-light.svg" alt="Need someone for your data or AI team?"></picture></p>
 
 [Message me on LinkedIn](https://www.linkedin.com/in/gabriel-antoniette/) or [send an email](mailto:gabrantoniette@gmail.com).
