@@ -8,7 +8,7 @@
 | `assets/drawings/` | the facts in About and one illustration per project | `scripts/draw-profile.py`, run by hand |
 | `assets/generated/stats*.svg` | repositories, commits, pull requests and top 3 languages | `.github/workflows/update-profile.yml`, once a day |
 | `assets/generated/languages/<repo>-*.svg` | one language bar per public repository | `.github/workflows/update-profile.yml` |
-| `snake-dark.svg` on the `output` branch | the snake on the contribution graph | `.github/workflows/snake.yml` |
+| `snake-*.svg` on the `output` branch | the snake on the contribution graph | `.github/workflows/snake.yml` |
 
 ## Changing a title or an illustration
 
@@ -20,9 +20,11 @@ pip install fonttools brotli uharfbuzz
 python scripts/draw-profile.py
 ```
 
-Every image is dark and brings its own background, because a README cannot
-choose the visitor's GitHub theme. The text and tables between them follow
-that theme.
+The page is dark for everyone. Each image brings its own background, because a
+README cannot choose the visitor's GitHub theme; the text and tables between
+the images follow that theme. Visitors who prefer light have a link to
+`README-light.md`. The hourly workflow copies every edit of
+`README.md` to that page, so never edit the light page by hand.
 
 Files ending in `-narrow` are for phones: the README picks them on screens up
 to 600px wide. When you change a text, change its `alt` in `README.md` too.

@@ -5,7 +5,7 @@ name: Update profile README
 # also recounts the numbers under the snake. The profile page itself is
 # written by hand.
 #
-# It opens a pull request only when an image actually changed, merges it itself,
+# It opens a pull request only when a file actually changed, merges it itself,
 # and keeps a single one open at a time.
 
 on:
@@ -64,7 +64,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           git checkout -B "$branch"
-          git add assets/generated
+          git add assets/generated README-light.md
           git commit -m "chore: atualiza o perfil a partir dos repositorios"
 
           # One long-lived branch, one open pull request. A second run before

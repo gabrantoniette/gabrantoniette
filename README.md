@@ -2,7 +2,7 @@
 
 <p><a href="https://www.linkedin.com/in/gabriel-antoniette/"><img src="assets/headings/linkedin.svg" alt="LinkedIn"></a>&nbsp; <a href="mailto:gabrantoniette@gmail.com"><img src="assets/headings/email.svg" alt="Email"></a></p>
 
-Open to **Data Engineering** and **AI Engineering** roles
+Open to **Data Engineering** and **AI Engineering** roles · [View in light mode](https://github.com/gabrantoniette/gabrantoniette/blob/main/README-light.md)
 
 <h2><picture><source media="(max-width: 600px)" srcset="assets/headings/about-narrow.svg"><img src="assets/headings/about.svg" alt="About"></picture></h2>
 

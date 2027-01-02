@@ -8,8 +8,8 @@ Usage:
 
 It owns assets/generated/: one language bar per public repository, which
 that repository's own README embeds, and the numbers under the snake on the
-profile. The profile README is written by hand and this script never touches
-it.
+profile. It also copies README.md to README-light.md, so the two never drift
+apart. README.md itself is written by hand and this script never touches it.
 
 The numbers need `--stats` because they move with every commit: the workflow
 asks for them once a day, not on every hourly run. Only they need the packages
@@ -28,7 +28,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from profilegen import charts, embeds, github, languages  # noqa: E402
+from profilegen import charts, embeds, github, languages, light  # noqa: E402
 
 USER = "gabrantoniette"
 
@@ -131,6 +131,7 @@ def main() -> int:
     files = assets_for(repos, colors)
     if args.stats:
         files |= stats_files(repos)
+    files[ROOT / "README-light.md"] = light.light_readme((ROOT / "README.md").read_text(encoding="utf-8"))
     redrawn = [path for path, svg in files.items() if differs(path, svg)]
     stale = stale_bars(files)
     changed = bool(redrawn) or bool(stale)
@@ -158,7 +159,7 @@ def main() -> int:
             path.write_text(files[path], encoding="utf-8", newline="\n")
         for path in stale:
             path.unlink()
-        print(f"\nwritten: {len(redrawn)} images drawn, {len(stale)} removed")
+        print(f"\nwritten: {len(redrawn)} files written, {len(stale)} removed")
 
     return 0
 

@@ -28,13 +28,21 @@ SANS = "inter-latin-400-normal.woff2"
 BOLD = "inter-latin-600-normal.woff2"
 PREFIX = {TITLE: "t", ITALIC: "i", MONO: "m", SANS: "s", BOLD: "b"}
 
-# One dark look for every visitor. GitHub decides the page's own background, so
-# each image brings `panel` behind it and reads the same on a light page.
-# `cells` runs from the palest square to the strongest, like the snake's graph.
-THEME = {
-    "ink": "#f3eee6", "muted": "#9198a1", "accent": "#e8935f", "line": "#3d444d",
-    "page": "#0d1117", "panel": "#151b23", "card": "#0d1117",
-    "cells": ("#262d36", "#5a3423", "#9a5735", "#e8935f", "#f3eee6"),
+# Dark is the profile's look for every visitor, and light is the page they can
+# choose instead. GitHub decides the page's own background, so each image brings
+# `panel` behind it and reads well on either one.
+# `cells` runs from the faintest square to the strongest, like the snake's graph.
+THEMES = {
+    "dark": {
+        "ink": "#f3eee6", "muted": "#9198a1", "accent": "#e8935f", "line": "#3d444d",
+        "page": "#0d1117", "panel": "#151b23", "card": "#0d1117",
+        "cells": ("#262d36", "#5a3423", "#9a5735", "#e8935f", "#f3eee6"),
+    },
+    "light": {
+        "ink": "#14213d", "muted": "#59636e", "accent": "#b4552d", "line": "#d1d9e0",
+        "page": "#ffffff", "panel": "#f6f4f0", "card": "#ffffff",
+        "cells": ("#e6e1d8", "#f0cbb8", "#dd9a7b", "#b4552d", "#14213d"),
+    },
 }
 
 
@@ -86,8 +94,8 @@ def wrap(text: str, name: str, size: float, limit: float) -> list[str]:
 class Drawing:
     """An SVG being drawn. Coordinates are in pixels and y is the baseline."""
 
-    def __init__(self, width: float, label: str):
-        self.width, self.label = width, label
+    def __init__(self, width: float, label: str, theme: dict):
+        self.width, self.label, self.theme = width, label, theme
         self.body: list[str] = []
         self.glyphs: dict[str, str] = {}
 
@@ -143,9 +151,9 @@ class Drawing:
 
     def panel(self, height: float, pad: float, total: float) -> str:
         """The finished drawing, `height` tall, set inside a panel `total` wide."""
-        inside = Drawing(total, self.label)
+        inside = Drawing(total, self.label, self.theme)
         inside.glyphs = self.glyphs
-        inside.rect(0, 0, total, height + pad * 2, THEME["panel"], 12)
+        inside.rect(0, 0, total, height + pad * 2, self.theme["panel"], 12)
         inside.add(f'<g transform="translate({pad:g} {pad:g})">' + "\n".join(self.body) + "</g>")
         return inside.svg(height + pad * 2)
 
