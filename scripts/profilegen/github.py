@@ -88,6 +88,16 @@ def _commits_by(user: str, name: str, branch: str, token: str | None) -> int:
     return count_from(body, headers.get("Link", ""))
 
 
+def count_public(kind: str, query: str, token: str | None = None) -> int:
+    """How many public results a search has, such as every commit by one author."""
+    token = token or os.environ.get("GITHUB_TOKEN") or None
+    body = _get(f"/search/{kind}?q={query}+is:public&per_page=1", token)
+    # A search that timed out still answers, with a total that is too low.
+    if body["incomplete_results"]:
+        raise RuntimeError(f"GitHub gave up on counting {kind}")
+    return body["total_count"]
+
+
 def fetch_readme(user: str, name: str, token: str | None = None) -> str:
     """The repository's README as text, or an empty string when it has none."""
     token = token or os.environ.get("GITHUB_TOKEN") or None

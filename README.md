@@ -1,40 +1,24 @@
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/headings/header-dark.svg"><img src="assets/headings/header-light.svg" alt="From Brazil. Gabriel Antoniette, Data &amp; AI Engineer" width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/headings/header-narrow-dark.svg"><source media="(max-width: 600px)" srcset="assets/headings/header-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/headings/header-dark.svg"><img src="assets/headings/header-light.svg" alt="From Brazil. Gabriel Antoniette, Data &amp; AI Engineer"></picture></p>
 
-<p align="center">
-  🟢 Open to <b>Data Engineering</b> and <b>AI Engineering</b> roles<br>
-  <a href="https://www.linkedin.com/in/gabriel-antoniette/">LinkedIn</a> · <a href="mailto:gabrantoniette@gmail.com">Email</a>
-</p>
+<p><a href="https://www.linkedin.com/in/gabriel-antoniette/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/headings/linkedin-dark.svg"><img src="assets/headings/linkedin-light.svg" alt="LinkedIn"></picture></a>&nbsp; <a href="mailto:gabrantoniette@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/headings/email-dark.svg"><img src="assets/headings/email-light.svg" alt="Email"></picture></a></p>
+
+Open to **Data Engineering** and **AI Engineering** roles
 
 <h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/headings/about-dark.svg"><img src="assets/headings/about-light.svg" alt="About"></picture></h2>
 
-I'm a data engineer with 4+ years of experience in cloud pipelines, data transformation and data quality. My most relevant chapter was an Intel project for Demand Planning and Supply Chain, where I supported more than 50 Azure Data Factory pipelines, built SQL and PySpark metrics on a Databricks medallion architecture and helped validate the migration from SAP HANA to Azure. Today I'm specializing in AI engineering, and the project that best shows it is ExpenseBot, a chat bot where the model understands what I write and the code decides what gets written to my spreadsheets.
+I'm a data engineer moving deeper into AI engineering. I like systems where the model understands and the code decides.
 
-```python
-from dataclasses import dataclass
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/drawings/facts-narrow-dark.svg"><source media="(max-width: 600px)" srcset="assets/drawings/facts-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/drawings/facts-dark.svg"><img src="assets/drawings/facts-light.svg" alt="4+ years in cloud pipelines, data transformation and data quality. 50+ Azure Data Factory pipelines supported in an Intel supply chain project. 10+ reports built for end users: executives, business teams, the People team and my own team. SAP to Azure: I helped migrate a system from HANA to Azure, building and validating metrics across the layers, and monitoring pipelines and master data."></picture>
 
-
-@dataclass(frozen=True)
-class Gabriel:
-    role: str = "Data & AI Engineer"
-    experience: str = "4+ years in cloud pipelines and data quality"
-    open_to: tuple = ("Data Engineering", "AI Engineering")
-    education: tuple = (
-        "Technologist Degree in Data Science, FIAP",
-        "Postgrad in Software Engineering with Applied AI, UNIPDS (in progress)",
-    )
-    languages: tuple = ("Portuguese (native)", "English (professional)")
-    based_in: str = "Brazil"
-```
-
-<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/headings/selected-work-dark.svg"><img src="assets/headings/selected-work-light.svg" alt="Selected work"></picture></h2>
+<h2><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/headings/selected-work-narrow-dark.svg"><source media="(max-width: 600px)" srcset="assets/headings/selected-work-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/headings/selected-work-dark.svg"><img src="assets/headings/selected-work-light.svg" alt="Selected work, the coolest part of all"></picture></h2>
 
 ### ExpenseBot `private`
 
-*the LLM understands, code decides and writes*
-
-A chat bot that records, queries and undoes expenses in my Excel spreadsheets. The model only turns the sentence into structured data; the code is what writes to the spreadsheet and calculates the numbers.
+A chat bot that records, queries and undoes expenses in my Excel spreadsheets.
 
 <sub>TypeScript · LangGraph · OpenRouter · PostgreSQL · zod</sub>
+
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/drawings/expensebot-narrow-dark.svg"><source media="(max-width: 600px)" srcset="assets/drawings/expensebot-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/drawings/expensebot-dark.svg"><img src="assets/drawings/expensebot-light.svg" alt="I write “Lunch, 32 reais, today”. The model understands item, amount and date. The code writes the row."></picture>
 
 <details>
 <summary>How it works, and why</summary>
@@ -52,11 +36,11 @@ A chat bot that records, queries and undoes expenses in my Excel spreadsheets. T
 
 ### [LLMs APIs Integrations](https://github.com/gabrantoniette/LLMs-APIs-integrations)
 
-*a gateway that picks the model*
-
 Ranks models by price, latency or throughput and falls back on failure.
 
 <sub>TypeScript · Fastify · OpenRouter</sub>
+
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/drawings/gateway-narrow-dark.svg"><source media="(max-width: 600px)" srcset="assets/drawings/gateway-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/drawings/gateway-dark.svg"><img src="assets/drawings/gateway-light.svg" alt="The client asks one question. The gateway ranks the models: the first fails, the second answers. The client gets the answer, and which model gave it."></picture>
 
 <details>
 <summary>How it works, and why</summary>
@@ -75,11 +59,11 @@ The routing policy lives in one config file, so changing the fallback order or t
 
 ### [Students Categorization](https://github.com/gabrantoniette/students-categorization)
 
-*from a dirty CSV to a neural network*
-
-A medallion pipeline in Python validates 10,000 messy rows against a data contract and feeds the valid ones to a TensorFlow.js network in Node.
+A medallion pipeline that feeds clean data to a neural network.
 
 <sub>Python · pandas · JavaScript · TensorFlow.js · Node.js</sub>
+
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/drawings/students-narrow-dark.svg"><source media="(max-width: 600px)" srcset="assets/drawings/students-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/drawings/students-dark.svg"><img src="assets/drawings/students-light.svg" alt="Bronze: 10,000 messy rows, as they arrived. Silver: 6,574 valid under the data contract. Gold: vectors that train a TensorFlow.js network."></picture>
 
 <details>
 <summary>How it works, and why</summary>
@@ -101,13 +85,37 @@ The whole path is done: bronze keeps the CSV as it arrived, silver applies the c
 <h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/headings/toolbox-dark.svg"><img src="assets/headings/toolbox-light.svg" alt="Toolbox"></picture></h2>
 
 <table>
-  <tr><td><b>Languages</b></td><td>Python · SQL · TypeScript · JavaScript</td></tr>
-  <tr><td><b>Data engineering</b></td><td>Azure Data Factory · Databricks · PySpark · SAP HANA · Snowflake · Denodo · AutoSys</td></tr>
-  <tr><td><b>AI engineering</b></td><td>RAG · GraphRAG · Agents · LangGraph · LangChain · MCP · Prompt engineering · LLM evaluation · Anthropic API · Gemini API · OpenRouter</td></tr>
-  <tr><td><b>Backend</b></td><td>FastAPI · Fastify · PostgreSQL · Neo4j</td></tr>
-  <tr><td><b>Infra and BI</b></td><td>Docker · GitHub Actions · Azure DevOps · Power BI</td></tr>
+  <tr><th align="left" width="50%">Data engineering</th><th align="left" width="50%">AI engineering</th></tr>
+  <tr valign="top">
+    <td><sub>Pipelines</sub><br><b>Azure Data Factory</b>, <b>Databricks</b>, <b>PySpark</b>, AutoSys</td>
+    <td><sub>Systems</sub><br><b>LangGraph</b>, LangChain, RAG, GraphRAG, Agents, MCP</td>
+  </tr>
+  <tr valign="top">
+    <td><sub>Data platforms</sub><br><b>SAP HANA</b>, Snowflake, Denodo, Power BI</td>
+    <td><sub>Models</sub><br><b>OpenRouter</b>, Anthropic API, Gemini API, Prompt engineering, LLM evaluation</td>
+  </tr>
+  <tr><td colspan="2"><sub>Both</sub><br><b>Python</b>, <b>SQL</b>, <b>TypeScript</b>, <b>JavaScript</b>, <b>PostgreSQL</b>, <b>Fastify</b>, FastAPI, Neo4j, Docker, GitHub Actions, Azure DevOps</td></tr>
 </table>
+
+<sub>In bold: used in the work on this page.</sub>
 
 <h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/headings/contributions-dark.svg"><img src="assets/headings/contributions-light.svg" alt="Contributions"></picture></h2>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gabrantoniette/gabrantoniette/output/snake-dark.svg"><img src="https://raw.githubusercontent.com/gabrantoniette/gabrantoniette/output/snake-light.svg" alt="A snake eating my contribution graph, redrawn every day" width="100%"></picture>
+
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/generated/stats-narrow-dark.svg"><source media="(max-width: 600px)" srcset="assets/generated/stats-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/generated/stats-dark.svg"><img src="assets/generated/stats-light.svg" alt="My public repositories, commits and pull requests, and my top 3 languages, recounted every day"></picture>
+
+```python
+gabriel = {
+    "role": "Data & AI Engineer",
+    "open_to": ["Data", "AI"],
+    "degree": "Data Science, FIAP",
+    "studying": "Applied AI, UNIPDS",
+    "speaks": ["pt-BR", "en"],
+    "based_in": "Brazil",
+}
+```
+
+<p><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/headings/closing-narrow-dark.svg"><source media="(max-width: 600px)" srcset="assets/headings/closing-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/headings/closing-dark.svg"><img src="assets/headings/closing-light.svg" alt="Need someone for your data or AI team?"></picture></p>
+
+[Message me on LinkedIn](https://www.linkedin.com/in/gabriel-antoniette/) or [send an email](mailto:gabrantoniette@gmail.com).

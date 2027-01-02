@@ -4,22 +4,34 @@
 
 | What | Holds | Owner |
 |---|---|---|
-| `assets/headings/` | the header and section titles | `scripts/draw-headings.py`, run by hand |
+| `assets/headings/` | the header, buttons and section titles | `scripts/draw-profile.py`, run by hand |
+| `assets/drawings/` | the facts in About and one illustration per project | `scripts/draw-profile.py`, run by hand |
+| `assets/generated/stats*.svg` | repositories, commits, pull requests and top 3 languages | `.github/workflows/update-profile.yml`, once a day |
 | `assets/generated/languages/<repo>-*.svg` | one language bar per public repository | `.github/workflows/update-profile.yml` |
 | `snake-*.svg` on the `output` branch | the snake on the contribution graph | `.github/workflows/snake.yml` |
 
-## Changing a title
+## Changing a title or an illustration
 
-GitHub does not load web fonts, so titles are images with the letters drawn as
-paths. Edit the text in `scripts/draw-headings.py`, then run:
+GitHub does not load web fonts, so this text is made of images with the
+letters drawn as paths. Edit it in `scripts/draw-profile.py`, then run:
 
 ```bash
 pip install fonttools brotli uharfbuzz
-python scripts/draw-headings.py
+python scripts/draw-profile.py
 ```
 
-The fonts are Fraunces and JetBrains Mono, under the SIL Open Font License
-(see `assets/fonts/`).
+Files ending in `-narrow` are for phones: the README picks them on screens up
+to 600px wide. When you change a text, change its `alt` in `README.md` too.
+
+The fonts are Fraunces, JetBrains Mono and Inter, under the SIL Open Font
+License (see `assets/fonts/`).
+
+## The numbers under the snake
+
+They count public work only, so anyone can check them: repositories, commits
+and pull requests come from GitHub's search, and each language is its average
+share over the public repositories. The workflow recounts them once a day, on
+a manual run, and on a push to `main` that touches `scripts/`.
 
 ## The language bar in each project's README
 
@@ -44,6 +56,7 @@ bar.
 ```bash
 python scripts/update-profile.py            # dry run, prints the report
 python scripts/update-profile.py --write    # apply it
+python scripts/update-profile.py --stats    # the numbers too, needs the packages above
 python -m pytest tests/ -q                  # no network
 python scripts/check-readme-links.py        # every image still responds
 ```
