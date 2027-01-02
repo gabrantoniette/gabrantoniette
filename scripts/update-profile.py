@@ -1,13 +1,19 @@
 #!/usr/bin/env python3
-"""Redraw each public repository's language bar.
+"""Redraw each public repository's language bar, and the profile's numbers.
 
 Usage:
     python scripts/update-profile.py            # dry run, prints the report
     python scripts/update-profile.py --write    # apply it
+    python scripts/update-profile.py --stats    # the numbers too
 
 It owns assets/generated/: one language bar per public repository, which
-that repository's own README embeds. The profile README is written by hand
-and this script never touches it.
+that repository's own README embeds, and the numbers under the snake on the
+profile. It also copies README.md to README-light.md, so the two never drift
+apart. README.md itself is written by hand and this script never touches it.
+
+The numbers need `--stats` because they move with every commit: the workflow
+asks for them once a day, not on every hourly run. Only they need the packages
+that draw-profile.py installs.
 
 It writes only what changed, so a run with nothing new leaves the workflow
 with nothing to commit.
@@ -22,7 +28,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from profilegen import charts, embeds, github, languages  # noqa: E402
+from profilegen import charts, embeds, github, languages, light  # noqa: E402
 
 USER = "gabrantoniette"
 
@@ -40,6 +46,19 @@ def assets_for(repos, colors: dict[str, str]) -> dict[Path, str]:
         for repo in repos
         if repo.languages
     }
+
+
+def stats_files(repos) -> dict[Path, str]:
+    """The numbers under the snake, counted now."""
+    from profilegen import stats
+
+    counted = stats.Stats(
+        repositories=github.count_public("repositories", f"user:{USER}"),
+        commits=github.count_public("commits", f"author:{USER}"),
+        pull_requests=github.count_public("issues", f"author:{USER}+type:pr"),
+        languages=stats.top_languages(repos),
+    )
+    return {ROOT / path: svg for path, svg in stats.files(counted).items()}
 
 
 def stale_bars(files: dict[Path, str]) -> list[Path]:
@@ -98,6 +117,7 @@ def missing_report(names: list[str]) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="apply the changes")
+    parser.add_argument("--stats", action="store_true", help="also recount the profile's numbers")
     parser.add_argument("--report", type=Path, help="also write the report to this file")
     args = parser.parse_args()
 
@@ -109,6 +129,9 @@ def main() -> int:
         return 1
 
     files = assets_for(repos, colors)
+    if args.stats:
+        files |= stats_files(repos)
+    files[ROOT / "README-light.md"] = light.light_readme((ROOT / "README.md").read_text(encoding="utf-8"))
     redrawn = [path for path, svg in files.items() if differs(path, svg)]
     stale = stale_bars(files)
     changed = bool(redrawn) or bool(stale)
@@ -136,7 +159,7 @@ def main() -> int:
             path.write_text(files[path], encoding="utf-8", newline="\n")
         for path in stale:
             path.unlink()
-        print(f"\nwritten: {len(redrawn)} bars drawn, {len(stale)} removed")
+        print(f"\nwritten: {len(redrawn)} files written, {len(stale)} removed")
 
     return 0
 
