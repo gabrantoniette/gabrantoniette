@@ -28,18 +28,13 @@ SANS = "inter-latin-400-normal.woff2"
 BOLD = "inter-latin-600-normal.woff2"
 PREFIX = {TITLE: "t", ITALIC: "i", MONO: "m", SANS: "s", BOLD: "b"}
 
+# One dark look for every visitor. GitHub decides the page's own background, so
+# each image brings `panel` behind it and reads the same on a light page.
 # `cells` runs from the palest square to the strongest, like the snake's graph.
-THEMES = {
-    "light": {
-        "ink": "#14213d", "muted": "#59636e", "accent": "#b4552d", "line": "#d1d9e0",
-        "page": "#ffffff", "panel": "#f6f4f0", "card": "#ffffff",
-        "cells": ("#eeeae4", "#f0cbb8", "#dd9a7b", "#b4552d", "#14213d"),
-    },
-    "dark": {
-        "ink": "#f3eee6", "muted": "#9198a1", "accent": "#e8935f", "line": "#3d444d",
-        "page": "#0d1117", "panel": "#151b23", "card": "#0d1117",
-        "cells": ("#21262d", "#5a3423", "#9a5735", "#e8935f", "#f3eee6"),
-    },
+THEME = {
+    "ink": "#f3eee6", "muted": "#9198a1", "accent": "#e8935f", "line": "#3d444d",
+    "page": "#0d1117", "panel": "#151b23", "card": "#0d1117",
+    "cells": ("#262d36", "#5a3423", "#9a5735", "#e8935f", "#f3eee6"),
 }
 
 
@@ -145,6 +140,14 @@ class Drawing:
             f'<path transform="translate({x:.1f} {y:.1f}){turn}" d="M-9 0H9M3 -6L9 0L3 6" fill="none" '
             f'stroke="{color}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>'
         )
+
+    def panel(self, height: float, pad: float, total: float) -> str:
+        """The finished drawing, `height` tall, set inside a panel `total` wide."""
+        inside = Drawing(total, self.label)
+        inside.glyphs = self.glyphs
+        inside.rect(0, 0, total, height + pad * 2, THEME["panel"], 12)
+        inside.add(f'<g transform="translate({pad:g} {pad:g})">' + "\n".join(self.body) + "</g>")
+        return inside.svg(height + pad * 2)
 
     def svg(self, height: float) -> str:
         label = escape(self.label)

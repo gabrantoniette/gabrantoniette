@@ -31,7 +31,7 @@ def test_only_the_top_three_languages_stay():
 
 def test_every_version_is_valid_svg_that_says_its_numbers():
     drawn = stats.files(STATS)
-    assert len(drawn) == 4
+    assert len(drawn) == 2
     assert drawn == stats.files(STATS)   # same bytes twice, or the workflow commits for nothing
     for svg in drawn.values():
         label = ET.fromstring(svg).get("aria-label")
